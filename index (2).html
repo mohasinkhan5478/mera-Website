@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mera Website</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #1e293b; padding: 30px; border-radius: 12px; width: 90%; max-width: 360px; text-align: center; }
+    input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; box-sizing: border-box; font-size: 15px; }
+    button { width: 100%; padding: 12px; margin: 6px 0; border: none; border-radius: 8px; background: #3b82f6; color: #fff; font-size: 16px; cursor: pointer; }
+    .link { background: none; color: #93c5fd; text-decoration: underline; }
+    #msg { margin-top: 12px; font-size: 14px; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- Login -->
+    <div id="loginView">
+      <h2>Login</h2>
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button id="loginBtn">Login</button>
+      <button class="link" id="showSignup">Naya account banayein</button>
+    </div>
+
+    <!-- Signup -->
+    <div id="signupView" style="display:none">
+      <h2>Signup</h2>
+      <input id="signupEmail" type="email" placeholder="Email">
+      <input id="signupPass" type="password" placeholder="Password (kam az kam 6 characters)">
+      <button id="signupBtn">Signup</button>
+      <button class="link" id="showLogin">Pehle se account hai? Login karein</button>
+    </div>
+
+    <!-- Dashboard (login ke baad) -->
+    <div id="dashView" style="display:none">
+      <h2>Khush aamdeed!</h2>
+      <p id="userEmail"></p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div id="msg"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKa7APnpno-yGf29y1eG0wQkWYj5jUzGQ",
+      authDomain: "mera-wbeiste.firebaseapp.com",
+      projectId: "mera-wbeiste",
+      storageBucket: "mera-wbeiste.firebasestorage.app",
+      messagingSenderId: "1066578311340",
+      appId: "1:1066578311340:web:c1b0ba6976ee41f7bf4709"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const $ = id => document.getElementById(id);
+    const show = id => {
+      ["loginView", "signupView", "dashView"].forEach(v => $(v).style.display = "none");
+      $(id).style.display = "block";
+    };
+
+    // Login/signup ki screen badalna
+    $("showSignup").onclick = () => { $("msg").textContent = ""; show("signupView"); };
+    $("showLogin").onclick = () => { $("msg").textContent = ""; show("loginView"); };
+
+    // Signup
+    $("signupBtn").onclick = async () => {
+      $("msg").textContent = "";
+      try {
+        await createUserWithEmailAndPassword(auth, $("signupEmail").value.trim(), $("signupPass").value);
+      } catch (e) {
+        $("msg").textContent = "Signup nahi hua: " + e.message;
+      }
+    };
+
+    // Login
+    $("loginBtn").onclick = async () => {
+      $("msg").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
+      } catch (e) {
+        $("msg").textContent = "Login nahi hua: " + e.message;
+      }
+    };
+
+    // Logout
+    $("logoutBtn").onclick = () => signOut(auth);
+
+    // User login hai ya nahi, us ke hisaab se screen dikhayein
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        $("userEmail").textContent = user.email;
+        show("dashView");
+      } else {
+        show("loginView");
+      }
+    });
+  </script>
+</body>
+</html>
