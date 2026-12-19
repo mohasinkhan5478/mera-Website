@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Earning With Mohsin</title>
 <script>
-  // Dark mode default, aur user ki choice save hoti hai
   (function () {
-    var t = localStorage.getItem('theme') || 'dark';
-    document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
   })();
 </script>
 <style>
@@ -27,9 +25,7 @@
   .muted { color: var(--muted); }
   .center { text-align: center; }
   .small { font-size: .85rem; }
-  .grad { background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
 
-  /* ----- Auth / Verify screens ----- */
   .screen {
     position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
     padding: 20px; background: radial-gradient(circle at top, #312e81 0%, #0b1120 70%);
@@ -43,10 +39,7 @@
   .auth-box h2 { text-align: center; margin: 6px 0 4px; }
   .auth-box .sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
   .tabs { display: flex; background: var(--input); border-radius: 12px; padding: 4px; margin-bottom: 16px; }
-  .tabs button {
-    flex: 1; padding: 10px; border: none; background: none; color: var(--muted);
-    border-radius: 9px; font-weight: 600; cursor: pointer;
-  }
+  .tabs button { flex: 1; padding: 10px; border: none; background: none; color: var(--muted); border-radius: 9px; font-weight: 600; cursor: pointer; }
   .tabs button.active { color: #fff; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
   .field { position: relative; margin-bottom: 12px; }
   .field input {
@@ -54,10 +47,7 @@
     border: 1px solid var(--border); background: var(--input); color: var(--text); font-size: 1rem;
   }
   .field input:focus { outline: none; border-color: var(--accent1); box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
-  .eye {
-    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 6px;
-  }
+  .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 6px; }
   .btn-main {
     width: 100%; padding: 14px; border: none; border-radius: 12px; color: #fff;
     font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 4px;
@@ -69,7 +59,6 @@
   .msg.err { color: #f87171; }
   .msg.ok { color: #22c55e; }
 
-  /* ----- Header ----- */
   header {
     position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
     padding: 14px 16px; color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.25);
@@ -79,7 +68,6 @@
   .hbtns { display: flex; gap: 6px; }
   .icon-btn { background: rgba(255,255,255,.15); border: none; color: #fff; width: 40px; height: 40px; border-radius: 12px; font-size: 1.1rem; cursor: pointer; }
 
-  /* ----- Side menu ----- */
   .side-menu {
     position: fixed; top: 0; left: -290px; width: 280px; height: 100%; z-index: 30;
     background: var(--card); padding: 20px 16px; overflow-y: auto;
@@ -105,7 +93,6 @@
   .overlay.show { display: block; }
   .close-btn { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
 
-  /* ----- Content ----- */
   main { max-width: 640px; margin: auto; padding: 20px 16px 40px; }
   .hero { text-align: center; padding: 26px 8px 8px; }
   .hero h2 { font-size: 1.7rem; margin-bottom: 8px; }
@@ -115,10 +102,7 @@
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
 
   .soc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .soc {
-    display: block; text-align: center; padding: 14px 8px; border-radius: 14px; color: #fff;
-    font-weight: 700; text-decoration: none; transition: transform .2s;
-  }
+  .soc { display: block; text-align: center; padding: 14px 8px; border-radius: 14px; color: #fff; font-weight: 700; text-decoration: none; transition: transform .2s; }
   .soc:hover { transform: translateY(-3px); }
   .soc.whatsapp { background: #25d366; }
   .soc.youtube { background: #ff0000; }
@@ -130,20 +114,37 @@
   .dl p { color: var(--muted); font-size: .88rem; margin-top: 3px; }
   .dl-btn { padding: 10px 16px; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 600; white-space: nowrap; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
 
-  .post-form textarea {
-    width: 100%; min-height: 80px; padding: 12px; border-radius: 12px; resize: vertical;
+  /* Composer */
+  .composer textarea {
+    width: 100%; min-height: 90px; padding: 12px; border-radius: 12px; resize: vertical;
     border: 1px solid var(--border); background: var(--input); color: var(--text); font-size: 1rem; font-family: inherit;
   }
-  .post-form textarea:focus { outline: none; border-color: var(--accent1); }
-  .post-form .btn-main { margin-top: 10px; }
+  .composer textarea:focus, .composer input, .search input:focus { outline: none; border-color: var(--accent1); }
+  .composer input, .search input {
+    width: 100%; padding: 11px 12px; border-radius: 10px; margin-top: 10px;
+    border: 1px solid var(--border); background: var(--input); color: var(--text); font-size: .95rem;
+  }
+  .composer-tools { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 8px; flex-wrap: wrap; }
+  .emojis { display: flex; gap: 4px; flex-wrap: wrap; }
+  .emojis button { background: var(--input); border: 1px solid var(--border); border-radius: 8px; padding: 4px 7px; cursor: pointer; font-size: 1rem; }
+  .counter { font-size: .8rem; color: var(--muted); }
+  .search { margin-bottom: 12px; }
+  .search input { margin-top: 0; }
 
   .post { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-top: 14px; box-shadow: var(--shadow); }
   .post-head { display: flex; align-items: center; gap: 10px; }
-  .post-head div { flex: 1; }
+  .post-head > div:nth-child(2) { flex: 1; }
   .post-head small { display: block; color: var(--muted); }
   .post-text { margin: 12px 0; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .post-link { display: inline-block; margin-bottom: 10px; color: var(--accent1); word-break: break-all; font-size: .9rem; }
+  .actions { display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .actions button {
+    flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--input); color: var(--text); cursor: pointer; font-weight: 600; font-size: .9rem;
+  }
+  .actions button.liked { color: #ec4899; border-color: #ec4899; }
   .del { background: none; border: none; color: #f87171; cursor: pointer; font-size: 1rem; padding: 4px; }
-  .comments { border-top: 1px solid var(--border); padding-top: 10px; }
+  .comments { margin-top: 10px; }
   .comment { background: var(--input); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: .92rem; word-break: break-word; }
   .cform { display: flex; gap: 8px; margin-top: 8px; }
   .cform input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--input); color: var(--text); }
@@ -154,11 +155,10 @@
 </head>
 <body>
 
-<!-- Auth screen -->
 <div id="authScreen" class="screen hidden">
   <div class="auth-box">
     <div class="logo">💰</div>
-    <h2 id="authTitle">Khush Amdeed!</h2>
+    <h2>Khush Amdeed!</h2>
     <p class="sub">Earning With Mohsin par swagat hai</p>
     <div class="tabs">
       <button id="tabSignup" class="active" onclick="showTab('signup')">Signup</button>
@@ -188,7 +188,6 @@
   </div>
 </div>
 
-<!-- Email verify screen -->
 <div id="verifyScreen" class="screen hidden">
   <div class="auth-box center">
     <div class="logo">📧</div>
@@ -230,7 +229,7 @@
   <main>
     <section class="hero" id="home">
       <h2>Khush Amdeed! 👋</h2>
-      <p>Earning With Mohsin par aap ko earning ki tips, updates aur downloads milenge. Neeche se hamare channels join karein.</p>
+      <p>Earning With Mohsin par aap ko earning ki tips, updates aur downloads milenge.</p>
     </section>
 
     <section class="section">
@@ -245,11 +244,24 @@
 
     <section class="section" id="posts">
       <h3>📝 Community Posts</h3>
-      <div class="card post-form" id="postBox">
-        <form id="postForm">
-          <textarea id="postText" placeholder="Apni post likhein..." maxlength="1000" required></textarea>
-          <button class="btn-main" type="submit">Post Karein</button>
-        </form>
+      <div class="card composer" id="postBox">
+        <textarea id="postText" placeholder="Apne khayal, tip ya sawal likhein..." maxlength="1000"></textarea>
+        <input type="url" id="postLink" placeholder="Link (optional) https://...">
+        <div class="composer-tools">
+          <div class="emojis">
+            <button type="button" onclick="addEmoji('😊')">😊</button>
+            <button type="button" onclick="addEmoji('💰')">💰</button>
+            <button type="button" onclick="addEmoji('🔥')">🔥</button>
+            <button type="button" onclick="addEmoji('👍')">👍</button>
+            <button type="button" onclick="addEmoji('🙏')">🙏</button>
+          </div>
+          <span class="counter" id="counter">0 / 1000</span>
+        </div>
+        <button class="btn-main" id="postBtn" onclick="createPost()">Post Karein</button>
+      </div>
+
+      <div class="search">
+        <input type="search" id="searchBox" placeholder="🔍 Posts mein dhoondhein..." oninput="renderPosts()">
       </div>
       <div id="postList"></div>
     </section>
@@ -272,10 +284,10 @@
     sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
-    getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp
+    getFirestore, collection, addDoc, deleteDoc, updateDoc, doc, query, orderBy,
+    onSnapshot, serverTimestamp, arrayUnion, arrayRemove
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // ===== Firebase config (already set) =====
   const firebaseConfig = {
     apiKey: "AIzaSyDKa7APnpno-yGf29y1eG0wQkWYj5jUzGQ",
     authDomain: "mera-wbeiste.firebaseapp.com",
@@ -297,10 +309,8 @@
   // ===== DOWNLOADS: MediaFire links yahan daalein =====
   const DOWNLOADS = [
     { title: "Sample File", desc: "Ye file ka short description likhein", url: "MEDIAFIRE_LINK_YAHAN_DALEIN" }
-    // Naya item add karne ke liye yahan comma laga kar { title, desc, url } copy karein
   ];
 
-  // ===== Init =====
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
@@ -311,6 +321,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const isValid = url => url && !url.includes("LINK_YAHAN") && !url.includes("MEDIAFIRE_LINK");
+  const safeUrl = url => /^https?:\/\//i.test(url || "") ? url : "";
 
   // ===== Theme =====
   function setTheme(t) {
@@ -347,7 +358,7 @@
   }
   renderLinks();
 
-  // ===== Screens & UI =====
+  // ===== Screens =====
   function showScreen(screen) {
     $("authScreen").classList.toggle("hidden", screen !== "auth");
     $("verifyScreen").classList.toggle("hidden", screen !== "verify");
@@ -360,7 +371,7 @@
     $("loginForm").classList.toggle("hidden", isSignup);
     $("tabSignup").classList.toggle("active", isSignup);
     $("tabLogin").classList.toggle("active", !isSignup);
-    $("msg").textContent = "";
+    msg("msg", "", "");
   };
 
   window.togglePass = (id, btn) => {
@@ -380,13 +391,11 @@
   window.signup = async (e) => {
     e.preventDefault();
     const name = $("name").value.trim();
-    const email = $("signupEmail").value.trim();
-    const pass = $("signupPass").value;
     if (name.length < 2) return msg("msg", "Naam kam az kam 2 characters ka ho.", "err");
     $("signupBtn").disabled = true;
     try {
       msg("msg", "Account ban raha hai...", "ok");
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const cred = await createUserWithEmailAndPassword(auth, $("signupEmail").value.trim(), $("signupPass").value);
       await updateProfile(cred.user, { displayName: name });
       await sendEmailVerification(cred.user);
       msg("msg", "", "");
@@ -424,7 +433,7 @@
   window.checkVerified = async () => {
     if (!currentUser) return;
     await currentUser.reload();
-    if (currentUser.emailVerified) showScreen("site");
+    if (currentUser.emailVerified) { showScreen("site"); renderProfile(currentUser); renderPosts(); }
     else msg("verifyMsg", "Abhi email verify nahi hua. Link par click karke dobara try karein.", "err");
   };
 
@@ -447,8 +456,9 @@
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     if (!user) showScreen("auth");
-    else if (!user.emailVerified) { showScreen("verify"); }
-    else { showScreen("site"); renderProfile(user); renderPostBox(); }
+    else if (!user.emailVerified) showScreen("verify");
+    else { showScreen("site"); renderProfile(user); }
+    renderPosts();
   });
 
   function renderProfile(u) {
@@ -458,13 +468,47 @@
     $("pEmail").textContent = u.email || "";
   }
 
-  function renderPostBox() {
-    const ok = currentUser && currentUser.emailVerified;
-    $("postBox").classList.toggle("hidden", !ok);
-    renderPosts();
-  }
+  // ===== Composer =====
+  const canPost = () => currentUser && currentUser.emailVerified;
 
-  // ===== Posts & Comments (Firestore) =====
+  $("postBox").classList.add("hidden");
+  $("postText").addEventListener("input", () => {
+    $("counter").textContent = `${$("postText").value.length} / 1000`;
+  });
+
+  window.addEmoji = (em) => {
+    const t = $("postText");
+    t.value += em;
+    t.focus();
+    t.dispatchEvent(new Event("input"));
+  };
+
+  window.createPost = async () => {
+    const text = $("postText").value.trim();
+    const link = safeUrl($("postLink").value.trim());
+    if (!canPost()) return alert("Post karne ke liye email verify karein.");
+    if (!text) return alert("Post mein kuch likhein.");
+    if ($("postLink").value.trim() && !link) return alert("Link https:// se shuru hona chahiye.");
+    $("postBtn").disabled = true;
+    try {
+      await addDoc(collection(db, "posts"), {
+        text, link,
+        uid: currentUser.uid,
+        name: currentUser.displayName || "User",
+        likes: [],
+        createdAt: serverTimestamp()
+      });
+      $("postText").value = "";
+      $("postLink").value = "";
+      $("counter").textContent = "0 / 1000";
+    } catch (err) {
+      alert(friendlyError(err));
+    } finally {
+      $("postBtn").disabled = false;
+    }
+  };
+
+  // ===== Posts & Comments =====
   const ts = t => (t && t.toMillis) ? t.toMillis() : Date.now();
   const fmt = t => (t && t.toDate) ? t.toDate().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "abhi";
 
@@ -479,15 +523,22 @@
   }, (err) => console.error(err));
 
   function renderPosts() {
+    $("postBox").classList.toggle("hidden", !canPost());
+    const q = $("searchBox").value.trim().toLowerCase();
     const list = $("postList");
-    if (!posts.length) {
-      list.innerHTML = `<p class="muted center" style="margin-top:16px">Abhi koi post nahi hai. Pehli post aap likhein!</p>`;
+    const shown = posts.filter(p => !q || (p.text || "").toLowerCase().includes(q));
+
+    if (!shown.length) {
+      list.innerHTML = `<p class="muted center" style="margin-top:16px">${q ? "Koi post nahi mili." : "Abhi koi post nahi hai. Pehli post aap likhein!"}</p>`;
       return;
     }
-    const canComment = currentUser && currentUser.emailVerified;
-    list.innerHTML = posts.map(p => {
+
+    list.innerHTML = shown.map(p => {
       const cs = comments.filter(c => c.postId === p.id).sort((a, b) => ts(a.createdAt) - ts(b.createdAt));
       const mine = currentUser && currentUser.uid === p.uid;
+      const liked = currentUser && (p.likes || []).includes(currentUser.uid);
+      const likeCount = (p.likes || []).length;
+      const link = safeUrl(p.link);
       return `
         <article class="post">
           <div class="post-head">
@@ -496,37 +547,50 @@
             ${mine ? `<button class="del" onclick="delPost('${p.id}')" title="Delete">🗑️</button>` : ""}
           </div>
           <p class="post-text">${esc(p.text)}</p>
-          <div class="comments">
+          ${link ? `<a class="post-link" href="${esc(link)}" target="_blank" rel="noopener">🔗 ${esc(link)}</a>` : ""}
+          <div class="actions">
+            <button class="${liked ? "liked" : ""}" onclick="toggleLike('${p.id}')" ${canPost() ? "" : "disabled"}>❤️ ${likeCount}</button>
+            <button onclick="sharePost('${p.id}')">🔗 Share</button>
+            <button onclick="toggleComments('${p.id}')">💬 ${cs.length}</button>
+          </div>
+          <div class="comments hidden" id="c-${p.id}">
             ${cs.map(c => `
               <div class="comment">
                 <b>${esc(c.name)}</b>: ${esc(c.text)}
                 ${currentUser && currentUser.uid === c.uid ? `<button class="del" onclick="delComment('${c.id}')">×</button>` : ""}
               </div>`).join("")}
+            ${canPost()
+              ? `<form class="cform" onsubmit="addComment(event,'${p.id}')">
+                   <input placeholder="Comment likhein..." maxlength="300" required>
+                   <button type="submit">Send</button>
+                 </form>`
+              : `<p class="muted small" style="margin-top:8px">Comment karne ke liye login karein.</p>`}
           </div>
-          ${canComment
-            ? `<form class="cform" onsubmit="addComment(event,'${p.id}')">
-                 <input placeholder="Comment likhein..." maxlength="300" required>
-                 <button type="submit">Send</button>
-               </form>`
-            : `<p class="muted small" style="margin-top:8px">Comment karne ke liye login karein.</p>`}
         </article>`;
     }).join("");
   }
 
-  $("postForm").onsubmit = async (e) => {
-    e.preventDefault();
-    const text = $("postText").value.trim();
-    if (!text || !currentUser || !currentUser.emailVerified) return;
+  window.toggleComments = (id) => $("c-" + id).classList.toggle("hidden");
+
+  window.toggleLike = async (id) => {
+    if (!canPost()) return;
+    const p = posts.find(x => x.id === id);
+    const liked = (p.likes || []).includes(currentUser.uid);
     try {
-      await addDoc(collection(db, "posts"), {
-        text,
-        uid: currentUser.uid,
-        name: currentUser.displayName || "User",
-        createdAt: serverTimestamp()
+      await updateDoc(doc(db, "posts", id), {
+        likes: liked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
       });
-      $("postText").value = "";
-    } catch (err) {
-      alert(friendlyError(err));
+    } catch (err) { alert(friendlyError(err)); }
+  };
+
+  window.sharePost = async (id) => {
+    const p = posts.find(x => x.id === id);
+    const text = `${p.text}\n\n${safeUrl(p.link)}`.trim();
+    if (navigator.share) {
+      try { await navigator.share({ text, url: location.href }); } catch (_) {}
+    } else {
+      await navigator.clipboard.writeText(text);
+      alert("Post copy ho gayi hai.");
     }
   };
 
@@ -534,19 +598,16 @@
     e.preventDefault();
     const input = e.target.querySelector("input");
     const text = input.value.trim();
-    if (!text || !currentUser) return;
+    if (!text || !canPost()) return;
     try {
       await addDoc(collection(db, "comments"), {
-        postId,
-        text,
+        postId, text,
         uid: currentUser.uid,
         name: currentUser.displayName || "User",
         createdAt: serverTimestamp()
       });
       input.value = "";
-    } catch (err) {
-      alert(friendlyError(err));
-    }
+    } catch (err) { alert(friendlyError(err)); }
   };
 
   window.delPost = async (id) => {
@@ -566,7 +627,7 @@
     if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found"))
       return "Email ya password galat hai.";
     if (code.includes("too-many-requests")) return "Bahut zyada koshish ho gayi. Thodi der baad try karein.";
-    if (code.includes("unauthorized-domain")) return "Domain Firebase mein authorize nahi hai. Authorized domains check karein.";
+    if (code.includes("unauthorized-domain")) return "Domain Firebase mein authorize nahi hai.";
     if (code.includes("permission-denied")) return "Permission nahi hai. Email verify karein ya Firestore rules check karein.";
     return "Error: " + (err.message || "kuch masla hua");
   }
