@@ -14,299 +14,681 @@
 </script>
 <style>
   :root {
-    --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b;
-    --border: #e2e8f0; --input: #f8fafc; --accent1: #6366f1; --accent2: #ec4899;
-    --shadow: 0 10px 30px rgba(15,23,42,0.08);
+    --bg: #f1f5f9;
+    --bg-grad: radial-gradient(circle at 15% 15%, rgba(99,102,241,0.14), transparent 40%),
+               radial-gradient(circle at 85% 80%, rgba(236,72,153,0.12), transparent 40%);
+    --card: rgba(255, 255, 255, 0.88);
+    --card-solid: #ffffff;
+    --header-bg: rgba(255, 255, 255, 0.78);
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: rgba(148, 163, 184, 0.25);
+    --input: #f8fafc;
+    --accent1: #6366f1;
+    --accent2: #ec4899;
+    --accent3: #06b6d4;
+    --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+    --glow: 0 10px 30px rgba(99, 102, 241, 0.28);
   }
   [data-theme="dark"] {
-    --bg: #0b1120; --card: #161f33; --text: #e2e8f0; --muted: #94a3b8;
-    --border: #26324d; --input: #0f172a; --shadow: 0 10px 30px rgba(0,0,0,0.4);
+    --bg: #070b14;
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(99,102,241,0.22), transparent 42%),
+               radial-gradient(circle at 85% 85%, rgba(236,72,153,0.18), transparent 42%);
+    --card: rgba(22, 31, 51, 0.78);
+    --card-solid: #11192b;
+    --header-bg: rgba(11, 17, 32, 0.75);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --input: rgba(15, 23, 42, 0.85);
+    --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    --glow: 0 12px 32px rgba(99, 102, 241, 0.35);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--bg); color: var(--text); min-height: 100vh;
-    transition: background .3s, color .3s; line-height: 1.6;
+    background-color: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    transition: background-color .35s, color .35s;
+    line-height: 1.6;
+    overflow-x: hidden;
   }
+
   .hidden { display: none !important; }
   .muted { color: var(--muted); }
   .center { text-align: center; }
-  .small { font-size: .85rem; }
+
+  /* ===== Ambient Orbs ===== */
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(80px); opacity: .45;
+    pointer-events: none; z-index: 0; animation: floatOrb 12s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 280px; height: 280px; background: var(--accent1); top: -70px; left: -60px; }
+  .orb-2 { width: 260px; height: 260px; background: var(--accent2); bottom: -80px; right: -60px; animation-delay: -6s; }
+  @keyframes floatOrb {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(28px, 34px) scale(1.1); }
+  }
 
   /* ===== Buttons ===== */
-  .btn-main, .btn-soc, .dl-btn, .icon-btn, .tabs button, .link {
-    font-family: inherit;
-  }
+  button, a { font-family: inherit; }
   .btn-main {
     position: relative; overflow: hidden; width: 100%; padding: 14px 20px; border: none;
-    border-radius: 14px; color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: .3px;
+    border-radius: 15px; color: #fff; font-size: .98rem; font-weight: 700; letter-spacing: .2px;
     cursor: pointer; margin-top: 6px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     background: linear-gradient(120deg, var(--accent1), var(--accent2), var(--accent1));
     background-size: 200% 200%;
-    box-shadow: 0 8px 20px rgba(99,102,241,.35);
-    transition: transform .25s, box-shadow .25s, background-position .6s;
+    box-shadow: var(--glow);
+    transition: transform .25s, box-shadow .25s, background-position .6s, opacity .2s;
   }
   .btn-main::before {
     content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
-    transform: skewX(-20deg); transition: left .6s;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.32), transparent);
+    transform: skewX(-20deg); transition: left .65s;
   }
-  .btn-main:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(236,72,153,.4); }
-  .btn-main:hover::before { left: 130%; }
-  .btn-main:active { transform: translateY(1px) scale(.98); }
-  .btn-main:disabled { opacity: .6; cursor: wait; transform: none; }
+  .btn-main:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(236,72,153,.38); }
+  .btn-main:hover::before { left: 135%; }
+  .btn-main:active { transform: translateY(1px) scale(.985); }
+  .btn-main:disabled { opacity: .65; cursor: wait; transform: none; }
 
-  .link {
-    display: block; text-align: center; margin-top: 14px; width: 100%;
-    color: var(--accent1); cursor: pointer; font-size: .9rem; font-weight: 500;
-    background: none; border: none; transition: color .2s, letter-spacing .2s;
+  .btn-soft {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 18px; border-radius: 14px; font-weight: 600; font-size: .9rem;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); backdrop-filter: blur(12px);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
   }
-  .link:hover { color: var(--accent2); letter-spacing: .3px; }
+  .btn-soft:hover { transform: translateY(-2px); border-color: var(--accent1); box-shadow: var(--shadow); }
+  .btn-soft.primary {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #fff; border: none; box-shadow: var(--glow);
+  }
 
-  .tabs { display: flex; background: var(--input); border-radius: 14px; padding: 5px; margin-bottom: 18px; border: 1px solid var(--border); }
-  .tabs button {
-    flex: 1; padding: 11px; border: none; background: none; color: var(--muted);
-    border-radius: 10px; font-weight: 600; cursor: pointer; transition: all .3s;
+  .link-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; margin-top: 14px; padding: 8px; border-radius: 10px;
+    color: var(--accent1); cursor: pointer; font-size: .88rem; font-weight: 600;
+    background: none; border: none; transition: background .2s, color .2s;
   }
-  .tabs button.active {
-    color: #fff; background: linear-gradient(90deg, var(--accent1), var(--accent2));
-    box-shadow: 0 6px 16px rgba(99,102,241,.35);
-  }
-  .tabs button:not(.active):hover { color: var(--text); }
+  .link-btn:hover { background: rgba(99, 102, 241, 0.08); color: var(--accent2); }
 
   .icon-btn {
-    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.25); color: #fff;
-    width: 42px; height: 42px; border-radius: 13px; font-size: 1.1rem; cursor: pointer;
-    backdrop-filter: blur(8px); transition: transform .2s, background .2s;
+    width: 42px; height: 42px; border-radius: 14px;
+    background: var(--input); border: 1px solid var(--border); color: var(--text);
+    font-size: 1.1rem; cursor: pointer; display: grid; place-items: center;
+    transition: transform .2s, border-color .2s, background .2s;
   }
-  .icon-btn:hover { background: rgba(255,255,255,.3); transform: rotate(-8deg) scale(1.05); }
+  .icon-btn:hover { border-color: var(--accent1); transform: translateY(-2px); }
+  .icon-btn:active { transform: scale(.94); }
 
-  /* ===== Auth screens ===== */
+  /* ===== Auth & Verify Screens ===== */
   .screen {
-    position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
-    padding: 20px; background: radial-gradient(circle at top, #312e81 0%, #0b1120 70%);
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; padding: 24px 16px; overflow-y: auto;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(99,102,241,0.28), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(236,72,153,0.22), transparent 45%);
+    backdrop-filter: blur(8px);
   }
-  [data-theme="light"] .screen { background: radial-gradient(circle at top, #c7d2fe 0%, #f1f5f9 70%); }
+  .screen-theme {
+    position: fixed; top: 16px; right: 16px; z-index: 110;
+    box-shadow: var(--shadow);
+  }
   .auth-box {
-    background: var(--card); border-radius: 26px; padding: 30px 24px; width: 100%; max-width: 390px;
-    box-shadow: var(--shadow); border: 1px solid var(--border);
-    animation: pop .5s ease;
+    margin: auto;
+    position: relative;
+    background: var(--card);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 28px;
+    padding: 32px 24px 26px;
+    width: 100%; max-width: 420px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    animation: pop .45s cubic-bezier(.2,.9,.3,1);
   }
-  @keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }
-  .logo { text-align: center; font-size: 2.6rem; }
-  .auth-box h2 { text-align: center; margin: 6px 0 2px; font-weight: 800; font-size: 1.5rem; }
-  .auth-box .sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(24px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
 
-  .field { position: relative; margin-bottom: 14px; }
-  .field input {
-    width: 100%; padding: 15px 46px 15px 16px; border-radius: 14px;
-    border: 1px solid var(--border); background: var(--input); color: var(--text);
-    font-size: .98rem; font-family: inherit; transition: border .2s, box-shadow .2s;
+  .brand-badge {
+    width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 22px;
+    display: grid; place-items: center; font-size: 2rem; color: #fff;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    box-shadow: 0 12px 28px rgba(99,102,241,.4);
+    position: relative;
   }
-  .field input:focus { outline: none; border-color: var(--accent1); box-shadow: 0 0 0 4px rgba(99,102,241,.2); }
+  .brand-badge::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 26px;
+    border: 2px dashed rgba(99,102,241,.4);
+    animation: spinSlow 16s linear infinite;
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .auth-box h2 {
+    text-align: center; font-weight: 800; font-size: 1.55rem; letter-spacing: -.3px;
+    background: linear-gradient(90deg, var(--text), var(--accent1));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .auth-box .sub {
+    text-align: center; color: var(--muted); font-size: .88rem; margin: 4px 0 20px;
+  }
+
+  /* Sliding Tabs */
+  .tabs {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--input); border-radius: 16px; padding: 5px;
+    margin-bottom: 18px; border: 1px solid var(--border);
+  }
+  .tabs .tab-pill {
+    position: absolute; top: 5px; left: 5px; width: calc(50% - 5px); height: calc(100% - 10px);
+    border-radius: 12px; background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    box-shadow: 0 6px 16px rgba(99,102,241,.35);
+    transition: transform .32s cubic-bezier(.3,.9,.3,1);
+    z-index: 1;
+  }
+  .tabs.login-active .tab-pill { transform: translateX(100%); }
+  .tabs button {
+    position: relative; z-index: 2; padding: 11px; border: none; background: none;
+    color: var(--muted); font-weight: 600; font-size: .92rem; cursor: pointer;
+    transition: color .25s;
+  }
+  .tabs button.active { color: #fff; }
+
+  /* Modern Icon Inputs */
+  .field { position: relative; margin-bottom: 14px; }
+  .field .f-ico {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 1.05rem; opacity: .7; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .field input {
+    width: 100%; padding: 14px 44px 14px 42px; border-radius: 15px;
+    border: 1.5px solid var(--border); background: var(--input); color: var(--text);
+    font-size: .94rem; font-family: inherit;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field input::placeholder { color: var(--muted); opacity: .85; }
+  .field input:focus {
+    outline: none; border-color: var(--accent1);
+    box-shadow: 0 0 0 4px rgba(99,102,241,.18);
+  }
+  .field:focus-within .f-ico { opacity: 1; transform: translateY(-50%) scale(1.1); }
   .eye {
-    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 6px; border-radius: 8px;
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; font-size: 1.05rem; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
     transition: background .2s;
   }
   .eye:hover { background: var(--border); }
 
-  .msg { font-size: .88rem; min-height: 22px; text-align: center; margin-bottom: 10px; font-weight: 500; }
-  .msg.err { color: #f87171; }
-  .msg.ok { color: #22c55e; }
+  /* Password Strength Meter */
+  .pass-meter { margin: -6px 2px 14px; }
+  .pass-bar-bg { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .pass-bar { height: 100%; width: 0%; border-radius: 99px; transition: width .3s, background .3s; }
+  .pass-label { font-size: .75rem; color: var(--muted); margin-top: 4px; display: block; text-align: right; }
+
+  /* Alert Message Box */
+  .msg {
+    font-size: .84rem; font-weight: 500; border-radius: 12px;
+    padding: 0; margin-bottom: 0; text-align: center; transition: all .25s;
+    max-height: 0; overflow: hidden; opacity: 0;
+  }
+  .msg.err, .msg.ok {
+    padding: 10px 12px; margin-bottom: 14px; max-height: 120px; opacity: 1;
+  }
+  .msg.err { background: rgba(239, 68, 68, .12); color: #f87171; border: 1px solid rgba(239,68,68,.28); }
+  .msg.ok { background: rgba(34, 197, 94, .12); color: #22c55e; border: 1px solid rgba(34,197,94,.28); }
+
+  .auth-foot {
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: .78rem; color: var(--muted);
+  }
+
+  .verify-email-pill {
+    display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    padding: 6px 14px; border-radius: 99px; font-size: .82rem; font-weight: 600;
+    background: rgba(99,102,241,.14); color: var(--accent1);
+    border: 1px solid rgba(99,102,241,.25); margin-bottom: 16px;
+  }
 
   /* ===== Header ===== */
   header {
-    position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px; color: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.25);
-    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    position: sticky; top: 0; z-index: 20;
+    background: var(--header-bg);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
   }
-  header h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: .3px; }
-  .hbtns { display: flex; gap: 8px; }
+  .header-inner {
+    max-width: 760px; margin: auto; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #fff; font-size: 1.15rem; box-shadow: 0 6px 16px rgba(99,102,241,.35);
+  }
+  .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.2px; }
+  .brand small { display: block; font-size: .68rem; color: var(--muted); font-weight: 500; line-height: 1; }
+  .hbtns { display: flex; align-items: center; gap: 8px; }
 
-  /* ===== Side menu ===== */
+  /* ===== Side Menu ===== */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, .6);
+    opacity: 0; pointer-events: none; z-index: 35;
+    backdrop-filter: blur(4px); transition: opacity .3s;
+  }
+  .overlay.show { opacity: 1; pointer-events: auto; }
   .side-menu {
-    position: fixed; top: 0; left: -290px; width: 280px; height: 100%; z-index: 30;
-    background: var(--card); padding: 20px 16px; overflow-y: auto;
-    transition: left .35s cubic-bezier(.2,.8,.2,1); box-shadow: 4px 0 24px rgba(0,0,0,.35);
+    position: fixed; top: 0; left: -310px; width: 290px; height: 100%; z-index: 40;
+    background: var(--card-solid); padding: 20px 16px; overflow-y: auto;
+    border-right: 1px solid var(--border);
+    transition: left .35s cubic-bezier(.2,.9,.2,1);
+    box-shadow: 10px 0 35px rgba(0,0,0,.35);
+    display: flex; flex-direction: column;
   }
   .side-menu.open { left: 0; }
+  .close-btn {
+    position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 12px;
+    background: var(--input); border: 1px solid var(--border); color: var(--text);
+    font-size: 1.3rem; cursor: pointer; display: grid; place-items: center;
+    transition: transform .2s, background .2s;
+  }
+  .close-btn:hover { transform: rotate(90deg); border-color: var(--accent1); }
+
   .profile {
-    display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 18px;
-    background: linear-gradient(135deg, rgba(99,102,241,.15), rgba(236,72,153,.15));
-    border: 1px solid var(--border); margin: 40px 0 18px;
+    display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(99,102,241,.16), rgba(236,72,153,.14));
+    border: 1px solid var(--border); margin: 44px 0 18px;
   }
   .avatar {
-    width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center;
     color: #fff; font-weight: 800; font-size: 1.2rem; flex-shrink: 0;
     background: linear-gradient(135deg, var(--accent1), var(--accent2));
-    box-shadow: 0 6px 16px rgba(99,102,241,.4);
+    box-shadow: 0 6px 16px rgba(99,102,241,.38);
   }
-  .profile b { display: block; font-weight: 700; }
-  .profile small { color: var(--muted); word-break: break-all; font-size: .8rem; }
-  .side-menu a, .side-menu .logout {
-    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-    padding: 13px 14px; margin-bottom: 6px; color: var(--text); text-decoration: none;
-    border-radius: 12px; background: none; border: none; font-size: .98rem; font-family: inherit;
-    font-weight: 500; cursor: pointer; transition: background .2s, transform .2s, padding .2s;
+  .profile b { display: block; font-weight: 700; font-size: .95rem; }
+  .profile small { color: var(--muted); word-break: break-all; font-size: .76rem; display: block; }
+  .verified-tag {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+    font-size: .7rem; font-weight: 600; color: #22c55e;
   }
-  .side-menu a:hover, .side-menu .logout:hover { background: var(--input); transform: translateX(4px); }
-  .side-menu .logout { color: #f87171; margin-top: 14px; }
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; z-index: 25; backdrop-filter: blur(3px); }
-  .overlay.show { display: block; }
-  .close-btn {
-    position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%;
-    background: var(--input); border: 1px solid var(--border); color: var(--text); font-size: 1.3rem; cursor: pointer;
-    transition: transform .2s;
-  }
-  .close-btn:hover { transform: rotate(90deg); }
 
-  /* ===== Content ===== */
-  main { max-width: 640px; margin: auto; padding: 20px 16px 40px; }
-  .hero { text-align: center; padding: 30px 8px 10px; }
-  .hero h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 8px; }
-  .hero h2 span {
+  .menu-label {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px;
+    color: var(--muted); padding: 8px 12px 4px;
+  }
+  .side-menu a, .side-menu .menu-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 12px 14px; margin-bottom: 4px; color: var(--text); text-decoration: none;
+    border-radius: 13px; background: none; border: none; font-size: .92rem;
+    font-weight: 500; cursor: pointer; transition: background .2s, transform .2s;
+  }
+  .side-menu a:hover, .side-menu .menu-btn:hover { background: var(--input); transform: translateX(4px); }
+  .side-menu .logout {
+    margin-top: auto; color: #f87171; background: rgba(239,68,68,.08);
+    border: 1px solid rgba(239,68,68,.18);
+  }
+  .side-menu .logout:hover { background: rgba(239,68,68,.16); transform: none; }
+
+  /* ===== Main Content ===== */
+  main { position: relative; z-index: 1; max-width: 720px; margin: auto; padding: 20px 16px 50px; }
+
+  /* Hero Card */
+  .hero-card {
+    position: relative; overflow: hidden;
+    background: var(--card); backdrop-filter: blur(18px);
+    border: 1px solid var(--border); border-radius: 26px;
+    padding: 28px 22px; text-align: center; box-shadow: var(--shadow);
+  }
+  .hero-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 99px; font-size: .78rem; font-weight: 600;
+    background: rgba(99, 102, 241, .12); color: var(--accent1);
+    border: 1px solid rgba(99, 102, 241, .24); margin-bottom: 14px;
+  }
+  .dot-live {
+    width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: pulseDot 1.8s infinite;
+  }
+  @keyframes pulseDot {
+    70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+  .hero-card h2 { font-size: clamp(1.5rem, 4vw, 2.05rem); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+  .hero-card h2 span {
     background: linear-gradient(90deg, var(--accent1), var(--accent2));
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero p { color: var(--muted); }
-  .section { margin-top: 26px; }
-  .section h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+  .hero-card p { color: var(--muted); font-size: .94rem; max-width: 480px; margin: 0 auto 20px; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+  /* Quick Highlights */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px;
+  }
+  .stat-chip {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px 10px; text-align: center; backdrop-filter: blur(12px);
+    transition: transform .2s;
+  }
+  .stat-chip:hover { transform: translateY(-2px); }
+  .stat-chip .s-ico { font-size: 1.35rem; margin-bottom: 4px; display: block; }
+  .stat-chip b { display: block; font-size: .84rem; font-weight: 700; }
+  .stat-chip small { font-size: .72rem; color: var(--muted); }
+
+  /* Sections */
+  .section { margin-top: 28px; }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; padding: 0 4px;
+  }
+  .sec-head h3 { font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .sec-badge {
+    font-size: .74rem; font-weight: 600; color: var(--muted);
+    background: var(--card); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 99px;
+  }
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-    padding: 20px; box-shadow: var(--shadow);
+    background: var(--card); backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 22px;
+    padding: 18px; box-shadow: var(--shadow);
   }
 
-  .soc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .btn-soc {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 15px 8px; border-radius: 16px; color: #fff; font-weight: 700; text-decoration: none;
-    box-shadow: 0 6px 16px rgba(0,0,0,.2); transition: transform .25s, box-shadow .25s; font-size: .95rem;
+  /* Social Grid */
+  .soc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .soc-card {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 14px; border-radius: 18px; color: #fff; text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    transition: transform .25s, box-shadow .25s;
   }
-  .btn-soc:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,.3); }
-  .btn-soc.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
-  .btn-soc.youtube { background: linear-gradient(135deg, #ff0000, #b91c1c); }
-  .btn-soc.facebook { background: linear-gradient(135deg, #1877f2, #0c4fb3); }
-  .btn-soc.instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+  .soc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,.28); }
+  .soc-card:active { transform: scale(.98); }
+  .soc-ico {
+    width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+    background: rgba(255,255,255,.2); display: grid; place-items: center;
+    backdrop-filter: blur(6px);
+  }
+  .soc-ico svg { width: 22px; height: 22px; fill: #fff; }
+  .soc-info b { display: block; font-size: .95rem; font-weight: 700; line-height: 1.2; }
+  .soc-info small { font-size: .74rem; opacity: .88; }
+  .soc-card.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+  .soc-card.youtube { background: linear-gradient(135deg, #ff1e1e, #b91c1c); }
+  .soc-card.facebook { background: linear-gradient(135deg, #1877f2, #0c4fb3); }
+  .soc-card.instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
 
-  .dl { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
-  .dl:last-child { border-bottom: none; }
-  .dl b { font-weight: 700; }
-  .dl p { color: var(--muted); font-size: .88rem; }
+  /* Downloads */
+  .dl-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 14px; border-radius: 16px; margin-bottom: 10px;
+    background: var(--input); border: 1px solid var(--border);
+    transition: border-color .2s, transform .2s;
+  }
+  .dl-item:last-child { margin-bottom: 0; }
+  .dl-item:hover { border-color: var(--accent1); transform: translateY(-2px); }
+  .dl-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .dl-icon {
+    width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 1.25rem;
+    background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(236,72,153,.2));
+    border: 1px solid var(--border);
+  }
+  .dl-left b { display: block; font-weight: 700; font-size: .95rem; }
+  .dl-left p { color: var(--muted); font-size: .82rem; }
   .dl-btn {
-    padding: 11px 18px; border-radius: 12px; color: #fff; text-decoration: none; font-weight: 700;
-    white-space: nowrap; font-size: .9rem;
+    padding: 10px 16px; border-radius: 12px; color: #fff; text-decoration: none;
+    font-weight: 700; white-space: nowrap; font-size: .85rem;
+    display: inline-flex; align-items: center; gap: 6px;
     background: linear-gradient(90deg, var(--accent1), var(--accent2));
-    box-shadow: 0 6px 14px rgba(99,102,241,.3); transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 6px 16px rgba(99,102,241,.3);
+    transition: transform .2s, box-shadow .2s;
   }
-  .dl-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(236,72,153,.35); }
+  .dl-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(236,72,153,.35); }
 
-  .contact-text { margin-bottom: 14px; }
+  /* Contact & Share Card */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .btn-wa {
+    background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; border: none;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, .28);
+  }
 
-  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 22px; }
+  /* Toast & Scroll Top */
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--card-solid); color: var(--text); border: 1px solid var(--border);
+    padding: 11px 18px; border-radius: 99px; font-size: .85rem; font-weight: 600;
+    box-shadow: var(--shadow); z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .top-btn {
+    position: fixed; bottom: 22px; right: 18px; width: 44px; height: 44px;
+    border-radius: 14px; border: 1px solid var(--border);
+    background: var(--card); backdrop-filter: blur(12px); color: var(--text);
+    font-size: 1.1rem; cursor: pointer; z-index: 15; box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+  }
+  .top-btn.show { opacity: 1; pointer-events: auto; }
+  .top-btn:hover { transform: translateY(-3px); border-color: var(--accent1); }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: .82rem;
+    padding: 26px 16px 34px; position: relative; z-index: 1;
+  }
+
+  @media (max-width: 520px) {
+    .soc-grid, .contact-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+    .dl-item { flex-direction: column; align-items: stretch; }
+    .dl-btn { justify-content: center; }
+  }
 </style>
 </head>
 <body>
 
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
 <!-- Auth screen -->
 <div id="authScreen" class="screen hidden">
+  <button class="icon-btn screen-theme" id="authThemeBtn" title="Theme badlein">🌙</button>
   <div class="auth-box">
-    <div class="logo">💰</div>
-    <h2>Khush Amdeed!</h2>
-    <p class="sub">Earning With Mohsin par swagat hai</p>
-    <div class="tabs">
-      <button id="tabSignup" class="active" onclick="showTab('signup')">Signup</button>
-      <button id="tabLogin" onclick="showTab('login')">Login</button>
+    <div class="brand-badge">💰</div>
+    <h2>Earning With Mohsin</h2>
+    <p class="sub">Apna account banayein ya login karein</p>
+
+    <div class="tabs" id="authTabs">
+      <div class="tab-pill"></div>
+      <button id="tabSignup" class="active" onclick="showTab('signup')">✨ Signup</button>
+      <button id="tabLogin" onclick="showTab('login')">🚀 Login</button>
     </div>
+
     <div class="msg" id="msg"></div>
 
     <form id="signupForm" onsubmit="signup(event)">
-      <div class="field"><input type="text" id="name" placeholder="Apna naam" required></div>
-      <div class="field"><input type="email" id="signupEmail" placeholder="Email address" required></div>
       <div class="field">
-        <input type="password" id="signupPass" placeholder="Password (kam az kam 6 characters)" minlength="6" required>
+        <span class="f-ico">👤</span>
+        <input type="text" id="name" placeholder="Apna mukammal naam" required>
+      </div>
+      <div class="field">
+        <span class="f-ico">📧</span>
+        <input type="email" id="signupEmail" placeholder="Email address" required>
+      </div>
+      <div class="field">
+        <span class="f-ico">🔒</span>
+        <input type="password" id="signupPass" placeholder="Password (kam az kam 6 huroof)" minlength="6" required oninput="checkPassStrength(this.value)">
         <button type="button" class="eye" onclick="togglePass('signupPass', this)">👁️</button>
+      </div>
+      <div class="pass-meter" id="passMeter">
+        <div class="pass-bar-bg"><div class="pass-bar" id="passBar"></div></div>
+        <span class="pass-label" id="passLabel">Mazboot password rakhein</span>
       </div>
       <button class="btn-main" type="submit" id="signupBtn">Account Banayein ✨</button>
     </form>
 
     <form id="loginForm" class="hidden" onsubmit="login(event)">
-      <div class="field"><input type="email" id="loginEmail" placeholder="Email address" required></div>
       <div class="field">
-        <input type="password" id="loginPass" placeholder="Password" required>
+        <span class="f-ico">📧</span>
+        <input type="email" id="loginEmail" placeholder="Email address" required>
+      </div>
+      <div class="field">
+        <span class="f-ico">🔒</span>
+        <input type="password" id="loginPass" placeholder="Apna password likhein" required>
         <button type="button" class="eye" onclick="togglePass('loginPass', this)">👁️</button>
       </div>
       <button class="btn-main" type="submit" id="loginBtn">Login Karein 🚀</button>
-      <button type="button" class="link" onclick="resetPass()">Password bhool gaye?</button>
+      <button type="button" class="link-btn" onclick="resetPass()">🔑 Password bhool gaye? Reset karein</button>
     </form>
+
+    <div class="auth-foot">🛡️ Firebase Security se Mehfooz</div>
   </div>
 </div>
 
 <!-- Email verify screen -->
 <div id="verifyScreen" class="screen hidden">
+  <button class="icon-btn screen-theme" id="verifyThemeBtn" title="Theme badlein">🌙</button>
   <div class="auth-box center">
-    <div class="logo">📧</div>
+    <div class="brand-badge">📧</div>
     <h2>Email Verify Karein</h2>
-    <p class="sub">Aap ke email par verification link bheja gaya hai. Link par click karein, phir neeche button dabayein.</p>
+    <p class="sub">Hum ne aap ke email par verification link bheja hai. Inbox ya Spam folder check karein.</p>
+    <div class="verify-email-pill" id="verifyEmailText">user@email.com</div>
     <div class="msg" id="verifyMsg"></div>
-    <button class="btn-main" onclick="checkVerified()">Maine Verify Kar Liya ✅</button>
-    <button class="link" onclick="resendVerify()">Link dobara bhejein</button>
-    <button class="link" onclick="logout()">Dusra account / Logout</button>
+    <button class="btn-main" id="verifyBtn" onclick="checkVerified()">Maine Verify Kar Liya ✅</button>
+    <button class="link-btn" onclick="resendVerify()">📩 Link dobara bhejein</button>
+    <button class="link-btn" onclick="logout()">🚪 Dusra account / Logout</button>
   </div>
 </div>
 
+<!-- Header -->
 <header>
-  <h1>💰 Earning With Mohsin</h1>
-  <div class="hbtns">
-    <button class="icon-btn" id="themeBtn" title="Theme badlein">🌙</button>
-    <button class="icon-btn" onclick="toggleMenu()">☰</button>
+  <div class="header-inner">
+    <a href="#home" class="brand">
+      <div class="brand-logo">💰</div>
+      <div>
+        <h1>Earning With Mohsin</h1>
+        <small>Tips • Updates • Downloads</small>
+      </div>
+    </a>
+    <div class="hbtns">
+      <button class="icon-btn" id="shareHeaderBtn" onclick="shareSite()" title="Website share karein">🔗</button>
+      <button class="icon-btn" id="themeBtn" title="Theme badlein">🌙</button>
+      <button class="icon-btn" onclick="toggleMenu()" title="Menu kholein">☰</button>
+    </div>
   </div>
 </header>
 
+<!-- Side Menu -->
 <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 <nav class="side-menu" id="sideMenu">
   <button class="close-btn" onclick="toggleMenu()">×</button>
   <div class="profile">
     <div class="avatar" id="pAvatar">U</div>
-    <div><b id="pName">User</b><small id="pEmail"></small></div>
+    <div>
+      <b id="pName">User</b>
+      <small id="pEmail"></small>
+      <span class="verified-tag">✅ Verified Member</span>
+    </div>
   </div>
+
+  <div class="menu-label">Navigation</div>
   <a href="#home" onclick="toggleMenu()">🏠 Home</a>
+  <a href="#channels" onclick="toggleMenu()">🌐 Hamare Channels</a>
   <a href="#downloads" onclick="toggleMenu()">📥 Downloads</a>
-  <a href="#contact" onclick="toggleMenu()">📩 Contact</a>
-  <a id="menuWhatsapp" target="_blank">📢 WhatsApp Channel</a>
-  <a id="menuYoutube" target="_blank">▶️ YouTube</a>
-  <a id="menuFacebook" target="_blank">📘 Facebook</a>
-  <a id="menuInstagram" target="_blank">📸 Instagram</a>
-  <button class="logout" onclick="logout()">🚪 Logout</button>
+  <a href="#contact" onclick="toggleMenu()">📩 Contact & Support</a>
+
+  <div class="menu-label">Social Links</div>
+  <a id="menuWhatsapp" target="_blank" rel="noopener">📢 WhatsApp Channel</a>
+  <a id="menuYoutube" target="_blank" rel="noopener">▶️ YouTube</a>
+  <a id="menuFacebook" target="_blank" rel="noopener">📘 Facebook</a>
+  <a id="menuInstagram" target="_blank" rel="noopener">📸 Instagram</a>
+
+  <button class="menu-btn logout" onclick="logout()">🚪 Logout Karein</button>
 </nav>
 
+<!-- Main Site Content -->
 <div id="siteContent" class="hidden">
   <main>
-    <section class="hero" id="home">
-      <h2>Khush Amdeed! 👋<br><span>Earning With Mohsin</span></h2>
-      <p>Earning ki tips, updates aur downloads aap ke liye.</p>
+    <section class="hero-card" id="home">
+      <div class="status-pill"><span class="dot-live"></span> Official Member Portal</div>
+      <h2>Khush Amdeed, <span id="heroName">Dost</span>! 👋</h2>
+      <p>Earning ki nayi tips, updates, tools aur verified downloads aik hi jagah par hasil karein.</p>
+      <div class="hero-actions">
+        <a href="#downloads" class="btn-soft primary">📥 Downloads Dekhein</a>
+        <a href="#channels" class="btn-soft">🌐 Channels Join Karein</a>
+        <button type="button" class="btn-soft" onclick="shareSite()">📤 Share Karein</button>
+      </div>
     </section>
 
-    <section class="section">
-      <h3>🌐 Hamare Channels</h3>
+    <div class="stats-row">
+      <div class="stat-chip">
+        <span class="s-ico">⚡</span>
+        <b>Daily Updates</b>
+        <small>Fresh earning tips</small>
+      </div>
+      <div class="stat-chip">
+        <span class="s-ico">🛡️</span>
+        <b>Verified Files</b>
+        <small>Safe direct links</small>
+      </div>
+      <div class="stat-chip">
+        <span class="s-ico">💬</span>
+        <b>Fast Support</b>
+        <small>WhatsApp community</small>
+      </div>
+    </div>
+
+    <section class="section" id="channels">
+      <div class="sec-head">
+        <h3>🌐 Hamare Channels</h3>
+        <span class="sec-badge">Follow Karein</span>
+      </div>
       <div class="soc-grid" id="socialGrid"></div>
     </section>
 
     <section class="section" id="downloads">
-      <h3>📥 Downloads</h3>
+      <div class="sec-head">
+        <h3>📥 Downloads</h3>
+        <span class="sec-badge" id="dlCount">0 Files</span>
+      </div>
       <div class="card" id="downloadList"></div>
     </section>
 
     <section class="section" id="contact">
-      <h3>📩 Contact</h3>
+      <div class="sec-head">
+        <h3>📩 Contact & Help</h3>
+        <span class="sec-badge">24/7 Community</span>
+      </div>
       <div class="card">
-        <p class="muted contact-text">Kisi bhi sawal ke liye WhatsApp channel par message karein.</p>
-        <a class="btn-soc whatsapp" id="contactWhatsapp" target="_blank">💬 WhatsApp Par Message Karein</a>
+        <p class="muted">Kisi bhi sawal, madad ya naye update ke liye hamare WhatsApp channel ko join karein ya website doston ke sath share karein.</p>
+        <div class="contact-grid">
+          <a class="btn-soft btn-wa" id="contactWhatsapp" target="_blank" rel="noopener">💬 WhatsApp Channel</a>
+          <button type="button" class="btn-soft" onclick="shareSite()">📋 Website Link Copy</button>
+        </div>
       </div>
     </section>
   </main>
+
   <footer>© 2026 Earning With Mohsin. Sab haqooq mehfooz hain.</footer>
 </div>
+
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Upar jayein">⬆️</button>
+<div class="toast" id="toast"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -338,57 +720,123 @@
     { title: "Sample File", desc: "Ye file ka short description likhein", url: "MEDIAFIRE_LINK_YAHAN_DALEIN" }
   ];
 
+  const ICONS = {
+    whatsapp: `<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.4-4.8-5.6-5-.2-.3-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.7c.2 0 .5 0 .7.6l.9 2.2c.1.2.1.4 0 .6-.1.2-.2.4-.4.5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.2.4-.2.7-.1l2.1 1c.3.1.5.2.5.4.1.2.1.8-.1 1.5z"/></svg>`,
+    youtube: `<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+    facebook: `<svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.7v2.8H7v4h3V22h4v-8.5z"/></svg>`,
+    instagram: `<svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.6 1.5a1.2 1.2 0 1 1 0 2.5 1.2 1.2 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>`
+  };
+
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   let currentUser = null;
+  let toastTimer = null;
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const isValid = url => url && !url.includes("LINK_YAHAN") && !url.includes("MEDIAFIRE_LINK");
 
+  // ===== Toast =====
+  function showToast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
   // ===== Theme =====
-  function setTheme(t) {
+  function setTheme(t, notify = false) {
     document.documentElement.dataset.theme = t;
     localStorage.setItem("theme", t);
-    $("themeBtn").textContent = t === "dark" ? "☀️" : "🌙";
+    const icon = t === "dark" ? "☀️" : "🌙";
+    ["themeBtn", "authThemeBtn", "verifyThemeBtn"].forEach(id => {
+      if ($(id)) $(id).textContent = icon;
+    });
+    if (notify) showToast(t === "dark" ? "🌙 Dark mode on ho gaya" : "☀️ Light mode on ho gaya");
   }
-  $("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  ["themeBtn", "authThemeBtn", "verifyThemeBtn"].forEach(id => {
+    $(id).onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+  });
   setTheme(document.documentElement.dataset.theme || "dark");
 
-  // ===== Links =====
+  // ===== Share Website =====
+  window.shareSite = async () => {
+    const url = location.href.split("#")[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Earning With Mohsin", text: "Earning ki tips aur downloads ke liye visit karein!", url });
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("🔗 Website link copy ho gaya!");
+    } catch {
+      showToast("Link: " + url);
+    }
+  };
+
+  // ===== Scroll To Top Button =====
+  window.addEventListener("scroll", () => {
+    $("topBtn").classList.toggle("show", window.scrollY > 260);
+  });
+
+  // ===== Render Links & Downloads =====
   function renderLinks() {
     const socials = [
-      ["📢 WhatsApp", SITE.whatsappChannel, "whatsapp"],
-      ["▶️ YouTube", SITE.youtube, "youtube"],
-      ["📘 Facebook", SITE.facebook, "facebook"],
-      ["📸 Instagram", SITE.instagram, "instagram"]
-    ].filter(s => isValid(s[1]));
-    $("socialGrid").innerHTML = socials.map(([label, url, cls]) =>
-      `<a class="btn-soc ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`
+      ["WhatsApp Channel", "Join & Updates", SITE.whatsappChannel, "whatsapp", "menuWhatsapp"],
+      ["YouTube", "Videos Dekhein", SITE.youtube, "youtube", "menuYoutube"],
+      ["Facebook", "Page Follow Karein", SITE.facebook, "facebook", "menuFacebook"],
+      ["Instagram", "Reels & Updates", SITE.instagram, "instagram", "menuInstagram"]
+    ];
+
+    const activeSocials = socials.filter(s => isValid(s[2]));
+    $("socialGrid").innerHTML = activeSocials.map(([title, sub, url, cls]) =>
+      `<a class="soc-card ${cls}" href="${esc(url)}" target="_blank" rel="noopener">
+        <div class="soc-ico">${ICONS[cls]}</div>
+        <div class="soc-info"><b>${title}</b><small>${sub} →</small></div>
+      </a>`
     ).join("") || `<p class="muted">Links jald add honge.</p>`;
 
-    const dls = DOWNLOADS.filter(d => isValid(d.url));
-    $("downloadList").innerHTML = dls.map(d =>
-      `<div class="dl"><div><b>${esc(d.title)}</b><p>${esc(d.desc)}</p></div>
-       <a class="dl-btn" href="${esc(d.url)}" target="_blank" rel="noopener">⬇️ Download</a></div>`
-    ).join("") || `<p class="muted">Downloads jald add honge.</p>`;
+    socials.forEach(([, , url, , menuId]) => {
+      const el = $(menuId);
+      if (isValid(url)) {
+        el.href = url;
+        el.classList.remove("hidden");
+      } else {
+        el.classList.add("hidden");
+      }
+    });
 
-    $("menuWhatsapp").href = SITE.whatsappChannel;
-    $("menuYoutube").href = SITE.youtube;
-    $("menuFacebook").href = isValid(SITE.facebook) ? SITE.facebook : "#";
-    $("menuInstagram").href = isValid(SITE.instagram) ? SITE.instagram : "#";
-    $("contactWhatsapp").href = SITE.whatsappChannel;
+    const dls = DOWNLOADS.filter(d => isValid(d.url));
+    $("dlCount").textContent = `${dls.length} ${dls.length === 1 ? "File" : "Files"}`;
+    $("downloadList").innerHTML = dls.map(d =>
+      `<div class="dl-item">
+        <div class="dl-left">
+          <div class="dl-icon">📦</div>
+          <div><b>${esc(d.title)}</b><p>${esc(d.desc)}</p></div>
+        </div>
+        <a class="dl-btn" href="${esc(d.url)}" target="_blank" rel="noopener">⬇️ Download</a>
+      </div>`
+    ).join("") || `<p class="muted center">Downloads jald add honge. Abhi koi file mojood nahi hai.</p>`;
+
+    $("contactWhatsapp").href = isValid(SITE.whatsappChannel) ? SITE.whatsappChannel : "#";
   }
   renderLinks();
 
-  // ===== Screens =====
+  // ===== Screens & Tabs =====
   function showScreen(screen) {
     $("authScreen").classList.toggle("hidden", screen !== "auth");
     $("verifyScreen").classList.toggle("hidden", screen !== "verify");
     $("siteContent").classList.toggle("hidden", screen !== "site");
   }
 
-  function msg(id, text, type) { $(id).textContent = text; $(id).className = "msg " + type; }
+  function msg(id, text, type) {
+    const el = $(id);
+    el.textContent = text;
+    el.className = type ? "msg " + type : "msg";
+  }
 
   window.showTab = (tab) => {
     const isSignup = tab === "signup";
@@ -396,6 +844,7 @@
     $("loginForm").classList.toggle("hidden", isSignup);
     $("tabSignup").classList.toggle("active", isSignup);
     $("tabLogin").classList.toggle("active", !isSignup);
+    $("authTabs").classList.toggle("login-active", !isSignup);
     msg("msg", "", "");
   };
 
@@ -403,6 +852,27 @@
     const inp = $(id);
     inp.type = inp.type === "password" ? "text" : "password";
     btn.textContent = inp.type === "password" ? "👁️" : "🙈";
+  };
+
+  window.checkPassStrength = (val) => {
+    const bar = $("passBar");
+    const label = $("passLabel");
+    if (!val) { bar.style.width = "0%"; label.textContent = "Mazboot password rakhein"; return; }
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 9) score++;
+    if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = [
+      ["25%", "#ef4444", "Kamzor password"],
+      ["50%", "#f59e0b", "Theek hai"],
+      ["75%", "#3b82f6", "Acha password"],
+      ["100%", "#22c55e", "Bahut mazboot 🔥"]
+    ];
+    const [w, c, txt] = levels[Math.max(0, score - 1)];
+    bar.style.width = w;
+    bar.style.background = c;
+    label.textContent = txt;
   };
 
   window.toggleMenu = () => {
@@ -416,6 +886,7 @@
     const name = $("name").value.trim();
     if (name.length < 2) return msg("msg", "Naam kam az kam 2 characters ka ho.", "err");
     $("signupBtn").disabled = true;
+    $("signupBtn").textContent = "Account ban raha hai...";
     try {
       msg("msg", "Account ban raha hai...", "ok");
       const cred = await createUserWithEmailAndPassword(auth, $("signupEmail").value.trim(), $("signupPass").value);
@@ -426,12 +897,14 @@
       msg("msg", friendlyError(err), "err");
     } finally {
       $("signupBtn").disabled = false;
+      $("signupBtn").textContent = "Account Banayein ✨";
     }
   };
 
   window.login = async (e) => {
     e.preventDefault();
     $("loginBtn").disabled = true;
+    $("loginBtn").textContent = "Login ho raha hai...";
     try {
       msg("msg", "Login ho raha hai...", "ok");
       await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
@@ -439,6 +912,7 @@
       msg("msg", friendlyError(err), "err");
     } finally {
       $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "Login Karein 🚀";
     }
   };
 
@@ -447,7 +921,7 @@
     if (!email) return msg("msg", "Pehle email likhein, phir ye button dabayein.", "err");
     try {
       await sendPasswordResetEmail(auth, email);
-      msg("msg", "Password reset link email par bhej diya gaya hai.", "ok");
+      msg("msg", "Password reset link aap ke email par bhej diya gaya hai.", "ok");
     } catch (err) {
       msg("msg", friendlyError(err), "err");
     }
@@ -455,16 +929,28 @@
 
   window.checkVerified = async () => {
     if (!currentUser) return;
-    await currentUser.reload();
-    if (currentUser.emailVerified) { showScreen("site"); renderProfile(currentUser); }
-    else msg("verifyMsg", "Abhi email verify nahi hua. Link par click karke dobara try karein.", "err");
+    $("verifyBtn").disabled = true;
+    $("verifyBtn").textContent = "Check ho raha hai...";
+    try {
+      await currentUser.reload();
+      if (currentUser.emailVerified) {
+        showScreen("site");
+        renderProfile(currentUser);
+        showToast("🎉 Email verify ho gaya! Khush Amdeed!");
+      } else {
+        msg("verifyMsg", "Abhi email verify nahi hua. Link par click karke dobara try karein.", "err");
+      }
+    } finally {
+      $("verifyBtn").disabled = false;
+      $("verifyBtn").textContent = "Maine Verify Kar Liya ✅";
+    }
   };
 
   window.resendVerify = async () => {
     if (!currentUser) return;
     try {
       await sendEmailVerification(currentUser);
-      msg("verifyMsg", "Naya link bhej diya gaya hai.", "ok");
+      msg("verifyMsg", "Naya verification link bhej diya gaya hai.", "ok");
     } catch (err) {
       msg("verifyMsg", friendlyError(err), "err");
     }
@@ -474,13 +960,20 @@
     await signOut(auth);
     $("sideMenu").classList.remove("open");
     $("overlay").classList.remove("show");
+    showToast("👋 Logout ho gaye hain");
   };
 
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
-    if (!user) showScreen("auth");
-    else if (!user.emailVerified) showScreen("verify");
-    else { showScreen("site"); renderProfile(user); }
+    if (!user) {
+      showScreen("auth");
+    } else if (!user.emailVerified) {
+      $("verifyEmailText").textContent = user.email || "";
+      showScreen("verify");
+    } else {
+      showScreen("site");
+      renderProfile(user);
+    }
   });
 
   function renderProfile(u) {
@@ -488,6 +981,7 @@
     $("pAvatar").textContent = name.charAt(0).toUpperCase();
     $("pName").textContent = name;
     $("pEmail").textContent = u.email || "";
+    $("heroName").textContent = name.split(" ")[0];
   }
 
   // ===== Errors =====
