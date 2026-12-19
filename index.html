@@ -1,148 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mera Website</title>
+<title>Earning With Mohsin</title>
+<script>
+  // Dark mode default, aur user ki choice save hoti hai
+  (function () {
+    var t = localStorage.getItem('theme') || 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --input: #f8fafc; --accent1: #6366f1; --accent2: #ec4899;
+    --shadow: 0 8px 24px rgba(15,23,42,0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --card: #161f33; --text: #e2e8f0; --muted: #94a3b8;
+    --border: #26324d; --input: #0f172a; --shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
-
-  #authScreen {
-    position: fixed; inset: 0; z-index: 100;
-    background: linear-gradient(135deg, #1e1b4b, #0f172a);
-    display: flex; align-items: center; justify-content: center; padding: 20px;
-  }
-  .auth-box {
-    background: #1e293b; border-radius: 18px; padding: 28px 22px;
-    width: 100%; max-width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-  }
-  .auth-box h2 { color: #fff; text-align: center; margin-bottom: 6px; }
-  .auth-box p.sub { color: #94a3b8; text-align: center; font-size: 0.9rem; margin-bottom: 18px; }
-  .auth-box input {
-    width: 100%; padding: 13px; margin-bottom: 12px; border-radius: 10px;
-    border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem;
-  }
-  .auth-box input:focus { outline: none; border-color: #6366f1; }
-  .auth-box button.main {
-    width: 100%; padding: 14px; border: none; border-radius: 12px;
-    background: linear-gradient(90deg, #6366f1, #ec4899);
-    color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
-  }
-  .auth-box .switch {
-    display: block; text-align: center; margin-top: 14px;
-    color: #a5b4fc; cursor: pointer; font-size: 0.9rem;
-  }
-  .msg { font-size: 0.88rem; margin-bottom: 10px; min-height: 18px; text-align: center; }
-  .msg.err { color: #f87171; }
-  .msg.ok { color: #4ade80; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; transition: background .3s, color .3s; }
   .hidden { display: none !important; }
+  .muted { color: var(--muted); }
+  .center { text-align: center; }
+  .small { font-size: .85rem; }
+  .grad { background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
 
-  #verifyScreen {
-    position: fixed; inset: 0; z-index: 100; background: #0f172a;
-    display: flex; align-items: center; justify-content: center; padding: 20px;
+  /* ----- Auth / Verify screens ----- */
+  .screen {
+    position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: radial-gradient(circle at top, #312e81 0%, #0b1120 70%);
   }
+  [data-theme="light"] .screen { background: radial-gradient(circle at top, #c7d2fe 0%, #f1f5f9 70%); }
+  .auth-box {
+    background: var(--card); border-radius: 22px; padding: 28px 22px; width: 100%; max-width: 390px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+  }
+  .logo { text-align: center; font-size: 2.4rem; }
+  .auth-box h2 { text-align: center; margin: 6px 0 4px; }
+  .auth-box .sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+  .tabs { display: flex; background: var(--input); border-radius: 12px; padding: 4px; margin-bottom: 16px; }
+  .tabs button {
+    flex: 1; padding: 10px; border: none; background: none; color: var(--muted);
+    border-radius: 9px; font-weight: 600; cursor: pointer;
+  }
+  .tabs button.active { color: #fff; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+  .field { position: relative; margin-bottom: 12px; }
+  .field input {
+    width: 100%; padding: 14px 44px 14px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--input); color: var(--text); font-size: 1rem;
+  }
+  .field input:focus { outline: none; border-color: var(--accent1); box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
+  .eye {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 6px;
+  }
+  .btn-main {
+    width: 100%; padding: 14px; border: none; border-radius: 12px; color: #fff;
+    font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 4px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  }
+  .btn-main:disabled { opacity: .6; cursor: wait; }
+  .link { display: block; text-align: center; margin-top: 14px; color: var(--accent1); cursor: pointer; font-size: .9rem; background: none; border: none; width: 100%; }
+  .msg { font-size: .88rem; min-height: 20px; text-align: center; margin-bottom: 10px; }
+  .msg.err { color: #f87171; }
+  .msg.ok { color: #22c55e; }
 
+  /* ----- Header ----- */
   header {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px; background: linear-gradient(90deg, #6366f1, #ec4899);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
   }
-  header h1 { font-size: 1.2rem; color: #fff; }
-  .menu-btn { background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
+  header h1 { font-size: 1.1rem; }
+  .hbtns { display: flex; gap: 6px; }
+  .icon-btn { background: rgba(255,255,255,.15); border: none; color: #fff; width: 40px; height: 40px; border-radius: 12px; font-size: 1.1rem; cursor: pointer; }
 
+  /* ----- Side menu ----- */
   .side-menu {
-    position: fixed; top: 0; left: -270px; width: 260px; height: 100%;
-    background: #1e293b; padding: 60px 20px 20px;
-    transition: left 0.3s ease; z-index: 20; box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+    position: fixed; top: 0; left: -290px; width: 280px; height: 100%; z-index: 30;
+    background: var(--card); padding: 20px 16px; overflow-y: auto;
+    transition: left .3s ease; box-shadow: 4px 0 20px rgba(0,0,0,.35);
   }
   .side-menu.open { left: 0; }
-  .side-menu a, .side-menu button.logout {
-    display: block; width: 100%; text-align: left; padding: 14px 10px; margin-bottom: 6px;
-    color: #e2e8f0; text-decoration: none; border-radius: 8px;
-    background: none; border: none; font-size: 1rem; cursor: pointer;
+  .profile { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--input); margin: 40px 0 16px; }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    color: #fff; font-weight: 700; font-size: 1.2rem; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
   }
-  .side-menu a:hover { background: #334155; }
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; z-index: 15; }
+  .avatar.sm { width: 36px; height: 36px; font-size: .95rem; }
+  .profile b { display: block; }
+  .profile small { color: var(--muted); word-break: break-all; }
+  .side-menu a, .side-menu .logout {
+    display: block; width: 100%; text-align: left; padding: 13px 12px; margin-bottom: 4px;
+    color: var(--text); text-decoration: none; border-radius: 10px; background: none; border: none; font-size: 1rem; cursor: pointer;
+  }
+  .side-menu a:hover, .side-menu .logout:hover { background: var(--input); }
+  .side-menu .logout { color: #f87171; margin-top: 12px; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; z-index: 25; }
   .overlay.show { display: block; }
-  .close-btn {
-    position: absolute; top: 14px; right: 18px;
-    background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer;
-  }
+  .close-btn { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
 
-  main { padding: 20px 16px 40px; max-width: 600px; margin: auto; }
-  .hero { text-align: center; padding: 30px 10px; }
-  .hero h2 { font-size: 1.6rem; margin-bottom: 8px; color: #fff; }
-  .hero p { color: #94a3b8; line-height: 1.6; }
-  .card {
-    background: #1e293b; border-radius: 16px; padding: 22px; margin-top: 20px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  /* ----- Content ----- */
+  main { max-width: 640px; margin: auto; padding: 20px 16px 40px; }
+  .hero { text-align: center; padding: 26px 8px 8px; }
+  .hero h2 { font-size: 1.7rem; margin-bottom: 8px; }
+  .hero p { color: var(--muted); line-height: 1.6; }
+  .section { margin-top: 22px; }
+  .section h3 { font-size: 1.15rem; margin-bottom: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+
+  .soc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .soc {
+    display: block; text-align: center; padding: 14px 8px; border-radius: 14px; color: #fff;
+    font-weight: 700; text-decoration: none; transition: transform .2s;
   }
-  .card h3 { color: #fff; margin-bottom: 10px; }
-  .card p { color: #94a3b8; line-height: 1.5; margin-bottom: 14px; }
-  .btn {
-    display: block; text-align: center; text-decoration: none;
-    padding: 14px; border-radius: 12px; color: #fff; font-weight: 600;
-    margin-top: 10px; transition: transform 0.2s;
+  .soc:hover { transform: translateY(-3px); }
+  .soc.whatsapp { background: #25d366; }
+  .soc.youtube { background: #ff0000; }
+  .soc.facebook { background: #1877f2; }
+  .soc.instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+
+  .dl { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .dl:last-child { border-bottom: none; }
+  .dl p { color: var(--muted); font-size: .88rem; margin-top: 3px; }
+  .dl-btn { padding: 10px 16px; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 600; white-space: nowrap; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+
+  .post-form textarea {
+    width: 100%; min-height: 80px; padding: 12px; border-radius: 12px; resize: vertical;
+    border: 1px solid var(--border); background: var(--input); color: var(--text); font-size: 1rem; font-family: inherit;
   }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.whatsapp { background: #25d366; }
-  .btn.youtube { background: #ff0000; }
-  footer { text-align: center; color: #64748b; font-size: 0.85rem; padding: 20px; }
+  .post-form textarea:focus { outline: none; border-color: var(--accent1); }
+  .post-form .btn-main { margin-top: 10px; }
+
+  .post { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-top: 14px; box-shadow: var(--shadow); }
+  .post-head { display: flex; align-items: center; gap: 10px; }
+  .post-head div { flex: 1; }
+  .post-head small { display: block; color: var(--muted); }
+  .post-text { margin: 12px 0; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .del { background: none; border: none; color: #f87171; cursor: pointer; font-size: 1rem; padding: 4px; }
+  .comments { border-top: 1px solid var(--border); padding-top: 10px; }
+  .comment { background: var(--input); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: .92rem; word-break: break-word; }
+  .cform { display: flex; gap: 8px; margin-top: 8px; }
+  .cform input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--input); color: var(--text); }
+  .cform button { padding: 0 16px; border: none; border-radius: 10px; color: #fff; font-weight: 600; cursor: pointer; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 20px; }
 </style>
 </head>
 <body>
 
-<!-- Auth screen: signup / login -->
-<div id="authScreen" class="hidden">
+<!-- Auth screen -->
+<div id="authScreen" class="screen hidden">
   <div class="auth-box">
-    <h2 id="authTitle">Signup Karein</h2>
-    <p class="sub" id="authSub">Website dekhne ke liye account banayein</p>
+    <div class="logo">💰</div>
+    <h2 id="authTitle">Khush Amdeed!</h2>
+    <p class="sub">Earning With Mohsin par swagat hai</p>
+    <div class="tabs">
+      <button id="tabSignup" class="active" onclick="showTab('signup')">Signup</button>
+      <button id="tabLogin" onclick="showTab('login')">Login</button>
+    </div>
     <div class="msg" id="msg"></div>
 
     <form id="signupForm" onsubmit="signup(event)">
-      <input type="text" id="name" placeholder="Apna naam" required>
-      <input type="email" id="signupEmail" placeholder="Email address" required>
-      <input type="password" id="signupPass" placeholder="Password (kam az kam 6 characters)" minlength="6" required>
-      <button class="main" type="submit">Signup Karein</button>
+      <div class="field"><input type="text" id="name" placeholder="Apna naam" required></div>
+      <div class="field"><input type="email" id="signupEmail" placeholder="Email address" required></div>
+      <div class="field">
+        <input type="password" id="signupPass" placeholder="Password (kam az kam 6 characters)" minlength="6" required>
+        <button type="button" class="eye" onclick="togglePass('signupPass', this)">👁️</button>
+      </div>
+      <button class="btn-main" type="submit" id="signupBtn">Account Banayein</button>
     </form>
 
     <form id="loginForm" class="hidden" onsubmit="login(event)">
-      <input type="email" id="loginEmail" placeholder="Email address" required>
-      <input type="password" id="loginPass" placeholder="Password" required>
-      <button class="main" type="submit">Login Karein</button>
+      <div class="field"><input type="email" id="loginEmail" placeholder="Email address" required></div>
+      <div class="field">
+        <input type="password" id="loginPass" placeholder="Password" required>
+        <button type="button" class="eye" onclick="togglePass('loginPass', this)">👁️</button>
+      </div>
+      <button class="btn-main" type="submit" id="loginBtn">Login Karein</button>
+      <button type="button" class="link" onclick="resetPass()">Password bhool gaye?</button>
     </form>
-
-    <span class="switch" id="switchBtn" onclick="toggleForm()">Pehle se account hai? Login karein</span>
   </div>
 </div>
 
-<!-- Email verify wait screen -->
-<div id="verifyScreen" class="hidden">
-  <div class="auth-box" style="text-align:center;">
-    <h2>Email Verify Karein 📧</h2>
-    <p class="sub">Hum ne aap ke email par verification link bheja hai. Link par click karein, phir neeche button dabayein.</p>
+<!-- Email verify screen -->
+<div id="verifyScreen" class="screen hidden">
+  <div class="auth-box center">
+    <div class="logo">📧</div>
+    <h2>Email Verify Karein</h2>
+    <p class="sub">Aap ke email par verification link bheja gaya hai. Link par click karein, phir neeche button dabayein.</p>
     <div class="msg" id="verifyMsg"></div>
-    <button class="main" onclick="checkVerified()">Maine Verify Kar Liya</button>
-    <span class="switch" onclick="resendVerify()">Link dobara bhejein</span>
-    <span class="switch" onclick="logout()">Dusra account / Logout</span>
+    <button class="btn-main" onclick="checkVerified()">Maine Verify Kar Liya</button>
+    <button class="link" onclick="resendVerify()">Link dobara bhejein</button>
+    <button class="link" onclick="logout()">Dusra account / Logout</button>
   </div>
 </div>
 
 <header>
-  <h1>Mera Website</h1>
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h1>💰 Earning With Mohsin</h1>
+  <div class="hbtns">
+    <button class="icon-btn" id="themeBtn" title="Theme badlein">🌙</button>
+    <button class="icon-btn" onclick="toggleMenu()">☰</button>
+  </div>
 </header>
 
 <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 <nav class="side-menu" id="sideMenu">
   <button class="close-btn" onclick="toggleMenu()">×</button>
+  <div class="profile">
+    <div class="avatar" id="pAvatar">U</div>
+    <div><b id="pName">User</b><small id="pEmail"></small></div>
+  </div>
   <a href="#home" onclick="toggleMenu()">🏠 Home</a>
-  <a href="#channel" onclick="toggleMenu()">📢 WhatsApp Channel</a>
-  <a href="#social" onclick="toggleMenu()">🌐 YouTube</a>
-  <a href="#contact" onclick="toggleMenu()">📩 Contact</a>
+  <a href="#posts" onclick="toggleMenu()">📝 Posts</a>
+  <a href="#downloads" onclick="toggleMenu()">📥 Downloads</a>
+  <a id="menuWhatsapp" target="_blank">📢 WhatsApp Channel</a>
+  <a id="menuYoutube" target="_blank">▶️ YouTube</a>
+  <a id="menuFacebook" target="_blank">📘 Facebook</a>
+  <a id="menuInstagram" target="_blank">📸 Instagram</a>
   <button class="logout" onclick="logout()">🚪 Logout</button>
 </nav>
 
@@ -150,34 +230,52 @@
   <main>
     <section class="hero" id="home">
       <h2>Khush Amdeed! 👋</h2>
-      <p>Hamari website par aap ka swagat hai. Neeche se hamare channel aur YouTube dekhein.</p>
+      <p>Earning With Mohsin par aap ko earning ki tips, updates aur downloads milenge. Neeche se hamare channels join karein.</p>
     </section>
-    <section class="card" id="channel">
-      <h3>📢 WhatsApp Channel</h3>
-      <p>Latest updates sab se pehle paane ke liye channel follow karein.</p>
-      <a class="btn whatsapp" href="https://whatsapp.com/channel/0029Vb9YYHVGk1FqtNVyUx3M" target="_blank">Channel Join Karein</a>
+
+    <section class="section">
+      <h3>🌐 Hamare Channels</h3>
+      <div class="soc-grid" id="socialGrid"></div>
     </section>
-    <section class="card" id="social">
-      <h3>🌐 YouTube</h3>
-      <p>Hamara YouTube channel dekhein aur subscribe karein.</p>
-      <a class="btn youtube" href="https://youtube.com/@mohasinscheemewala" target="_blank">YouTube Channel Dekhein</a>
+
+    <section class="section" id="downloads">
+      <h3>📥 Downloads</h3>
+      <div class="card" id="downloadList"></div>
     </section>
-    <section class="card" id="contact">
+
+    <section class="section" id="posts">
+      <h3>📝 Community Posts</h3>
+      <div class="card post-form" id="postBox">
+        <form id="postForm">
+          <textarea id="postText" placeholder="Apni post likhein..." maxlength="1000" required></textarea>
+          <button class="btn-main" type="submit">Post Karein</button>
+        </form>
+      </div>
+      <div id="postList"></div>
+    </section>
+
+    <section class="section" id="contact">
       <h3>📩 Contact</h3>
-      <p>Kisi bhi sawal ke liye WhatsApp par message karein.</p>
-      <a class="btn whatsapp" href="https://whatsapp.com/channel/0029Vb9YYHVGk1FqtNVyUx3M" target="_blank">WhatsApp Par Message Karein</a>
+      <div class="card">
+        <p class="muted">Kisi bhi sawal ke liye WhatsApp channel par message karein.</p>
+        <div style="margin-top:12px"><a class="soc whatsapp" id="contactWhatsapp" target="_blank">WhatsApp Par Message Karein</a></div>
+      </div>
     </section>
   </main>
-  <footer>© 2026 Mera Website. Sab haqooq mehfooz hain.</footer>
+  <footer>© 2026 Earning With Mohsin. Sab haqooq mehfooz hain.</footer>
 </div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-    sendEmailVerification, updateProfile, signOut, onAuthStateChanged
+    sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+  // ===== Firebase config (already set) =====
   const firebaseConfig = {
     apiKey: "AIzaSyDKa7APnpno-yGf29y1eG0wQkWYj5jUzGQ",
     authDomain: "mera-wbeiste.firebaseapp.com",
@@ -188,75 +286,155 @@
     measurementId: "G-S9S2PERP6T"
   };
 
+  // ===== YAHAN APNE LINKS DALEIN =====
+  const SITE = {
+    whatsappChannel: "https://whatsapp.com/channel/0029Vb9YYHVGk1FqtNVyUx3M",
+    youtube: "https://youtube.com/@mohasinscheemewala",
+    facebook: "LINK_YAHAN_DALEIN",
+    instagram: "LINK_YAHAN_DALEIN"
+  };
+
+  // ===== DOWNLOADS: MediaFire links yahan daalein =====
+  const DOWNLOADS = [
+    { title: "Sample File", desc: "Ye file ka short description likhein", url: "MEDIAFIRE_LINK_YAHAN_DALEIN" }
+    // Naya item add karne ke liye yahan comma laga kar { title, desc, url } copy karein
+  ];
+
+  // ===== Init =====
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  let isSignup = true;
+  const db = getFirestore(app);
   let currentUser = null;
+  let posts = [];
+  let comments = [];
 
   const $ = id => document.getElementById(id);
-  const showMsg = (id, text, type) => { $(id).textContent = text; $(id).className = "msg " + type; };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isValid = url => url && !url.includes("LINK_YAHAN") && !url.includes("MEDIAFIRE_LINK");
 
+  // ===== Theme =====
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem("theme", t);
+    $("themeBtn").textContent = t === "dark" ? "☀️" : "🌙";
+  }
+  $("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  setTheme(document.documentElement.dataset.theme || "dark");
+
+  // ===== Links =====
+  function renderLinks() {
+    const socials = [
+      ["📢 WhatsApp", SITE.whatsappChannel, "whatsapp"],
+      ["▶️ YouTube", SITE.youtube, "youtube"],
+      ["📘 Facebook", SITE.facebook, "facebook"],
+      ["📸 Instagram", SITE.instagram, "instagram"]
+    ].filter(s => isValid(s[1]));
+    $("socialGrid").innerHTML = socials.map(([label, url, cls]) =>
+      `<a class="soc ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`
+    ).join("") || `<p class="muted">Links jald add honge.</p>`;
+
+    const dls = DOWNLOADS.filter(d => isValid(d.url));
+    $("downloadList").innerHTML = dls.map(d =>
+      `<div class="dl"><div><b>${esc(d.title)}</b><p>${esc(d.desc)}</p></div>
+       <a class="dl-btn" href="${esc(d.url)}" target="_blank" rel="noopener">Download</a></div>`
+    ).join("") || `<p class="muted">Downloads jald add honge.</p>`;
+
+    $("menuWhatsapp").href = SITE.whatsappChannel;
+    $("menuYoutube").href = SITE.youtube;
+    $("menuFacebook").href = isValid(SITE.facebook) ? SITE.facebook : "#";
+    $("menuInstagram").href = isValid(SITE.instagram) ? SITE.instagram : "#";
+    $("contactWhatsapp").href = SITE.whatsappChannel;
+  }
+  renderLinks();
+
+  // ===== Screens & UI =====
   function showScreen(screen) {
     $("authScreen").classList.toggle("hidden", screen !== "auth");
     $("verifyScreen").classList.toggle("hidden", screen !== "verify");
     $("siteContent").classList.toggle("hidden", screen !== "site");
   }
 
-  function toggleForm() {
-    isSignup = !isSignup;
+  window.showTab = (tab) => {
+    const isSignup = tab === "signup";
     $("signupForm").classList.toggle("hidden", !isSignup);
     $("loginForm").classList.toggle("hidden", isSignup);
-    $("authTitle").textContent = isSignup ? "Signup Karein" : "Login Karein";
-    $("authSub").textContent = isSignup ? "Website dekhne ke liye account banayein" : "Apne account mein login karein";
-    $("switchBtn").textContent = isSignup ? "Pehle se account hai? Login karein" : "Naya account banana hai? Signup karein";
-    showMsg("msg", "", "");
-  }
+    $("tabSignup").classList.toggle("active", isSignup);
+    $("tabLogin").classList.toggle("active", !isSignup);
+    $("msg").textContent = "";
+  };
 
-  window.toggleForm = toggleForm;
+  window.togglePass = (id, btn) => {
+    const inp = $(id);
+    inp.type = inp.type === "password" ? "text" : "password";
+    btn.textContent = inp.type === "password" ? "👁️" : "🙈";
+  };
 
+  function msg(id, text, type) { $(id).textContent = text; $(id).className = "msg " + type; }
+
+  window.toggleMenu = () => {
+    $("sideMenu").classList.toggle("open");
+    $("overlay").classList.toggle("show");
+  };
+
+  // ===== Auth =====
   window.signup = async (e) => {
     e.preventDefault();
     const name = $("name").value.trim();
     const email = $("signupEmail").value.trim();
     const pass = $("signupPass").value;
+    if (name.length < 2) return msg("msg", "Naam kam az kam 2 characters ka ho.", "err");
+    $("signupBtn").disabled = true;
     try {
-      showMsg("msg", "Account bana rahe hain...", "ok");
+      msg("msg", "Account ban raha hai...", "ok");
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await updateProfile(cred.user, { displayName: name });
       await sendEmailVerification(cred.user);
-      showMsg("msg", "", "");
+      msg("msg", "", "");
     } catch (err) {
-      showMsg("msg", friendlyError(err), "err");
+      msg("msg", friendlyError(err), "err");
+    } finally {
+      $("signupBtn").disabled = false;
     }
   };
 
   window.login = async (e) => {
     e.preventDefault();
+    $("loginBtn").disabled = true;
     try {
-      showMsg("msg", "Login ho raha hai...", "ok");
+      msg("msg", "Login ho raha hai...", "ok");
       await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
     } catch (err) {
-      showMsg("msg", friendlyError(err), "err");
+      msg("msg", friendlyError(err), "err");
+    } finally {
+      $("loginBtn").disabled = false;
+    }
+  };
+
+  window.resetPass = async () => {
+    const email = $("loginEmail").value.trim();
+    if (!email) return msg("msg", "Pehle email likhein, phir ye button dabayein.", "err");
+    try {
+      await sendPasswordResetEmail(auth, email);
+      msg("msg", "Password reset link email par bhej diya gaya hai.", "ok");
+    } catch (err) {
+      msg("msg", friendlyError(err), "err");
     }
   };
 
   window.checkVerified = async () => {
     if (!currentUser) return;
     await currentUser.reload();
-    if (currentUser.emailVerified) {
-      showScreen("site");
-    } else {
-      showMsg("verifyMsg", "Abhi email verify nahi hua. Link par click karke dobara try karein.", "err");
-    }
+    if (currentUser.emailVerified) showScreen("site");
+    else msg("verifyMsg", "Abhi email verify nahi hua. Link par click karke dobara try karein.", "err");
   };
 
   window.resendVerify = async () => {
     if (!currentUser) return;
     try {
       await sendEmailVerification(currentUser);
-      showMsg("verifyMsg", "Naya link bhej diya gaya hai.", "ok");
+      msg("verifyMsg", "Naya link bhej diya gaya hai.", "ok");
     } catch (err) {
-      showMsg("verifyMsg", friendlyError(err), "err");
+      msg("verifyMsg", friendlyError(err), "err");
     }
   };
 
@@ -266,18 +444,120 @@
     $("overlay").classList.remove("show");
   };
 
-  window.toggleMenu = () => {
-    $("sideMenu").classList.toggle("open");
-    $("overlay").classList.toggle("show");
-  };
-
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     if (!user) showScreen("auth");
-    else if (!user.emailVerified) showScreen("verify");
-    else showScreen("site");
+    else if (!user.emailVerified) { showScreen("verify"); }
+    else { showScreen("site"); renderProfile(user); renderPostBox(); }
   });
 
+  function renderProfile(u) {
+    const name = u.displayName || "User";
+    $("pAvatar").textContent = name.charAt(0).toUpperCase();
+    $("pName").textContent = name;
+    $("pEmail").textContent = u.email || "";
+  }
+
+  function renderPostBox() {
+    const ok = currentUser && currentUser.emailVerified;
+    $("postBox").classList.toggle("hidden", !ok);
+    renderPosts();
+  }
+
+  // ===== Posts & Comments (Firestore) =====
+  const ts = t => (t && t.toMillis) ? t.toMillis() : Date.now();
+  const fmt = t => (t && t.toDate) ? t.toDate().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "abhi";
+
+  onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
+    posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderPosts();
+  }, (err) => console.error(err));
+
+  onSnapshot(collection(db, "comments"), (snap) => {
+    comments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderPosts();
+  }, (err) => console.error(err));
+
+  function renderPosts() {
+    const list = $("postList");
+    if (!posts.length) {
+      list.innerHTML = `<p class="muted center" style="margin-top:16px">Abhi koi post nahi hai. Pehli post aap likhein!</p>`;
+      return;
+    }
+    const canComment = currentUser && currentUser.emailVerified;
+    list.innerHTML = posts.map(p => {
+      const cs = comments.filter(c => c.postId === p.id).sort((a, b) => ts(a.createdAt) - ts(b.createdAt));
+      const mine = currentUser && currentUser.uid === p.uid;
+      return `
+        <article class="post">
+          <div class="post-head">
+            <div class="avatar sm">${esc((p.name || "U").charAt(0).toUpperCase())}</div>
+            <div><b>${esc(p.name || "User")}</b><small>${fmt(p.createdAt)}</small></div>
+            ${mine ? `<button class="del" onclick="delPost('${p.id}')" title="Delete">🗑️</button>` : ""}
+          </div>
+          <p class="post-text">${esc(p.text)}</p>
+          <div class="comments">
+            ${cs.map(c => `
+              <div class="comment">
+                <b>${esc(c.name)}</b>: ${esc(c.text)}
+                ${currentUser && currentUser.uid === c.uid ? `<button class="del" onclick="delComment('${c.id}')">×</button>` : ""}
+              </div>`).join("")}
+          </div>
+          ${canComment
+            ? `<form class="cform" onsubmit="addComment(event,'${p.id}')">
+                 <input placeholder="Comment likhein..." maxlength="300" required>
+                 <button type="submit">Send</button>
+               </form>`
+            : `<p class="muted small" style="margin-top:8px">Comment karne ke liye login karein.</p>`}
+        </article>`;
+    }).join("");
+  }
+
+  $("postForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const text = $("postText").value.trim();
+    if (!text || !currentUser || !currentUser.emailVerified) return;
+    try {
+      await addDoc(collection(db, "posts"), {
+        text,
+        uid: currentUser.uid,
+        name: currentUser.displayName || "User",
+        createdAt: serverTimestamp()
+      });
+      $("postText").value = "";
+    } catch (err) {
+      alert(friendlyError(err));
+    }
+  };
+
+  window.addComment = async (e, postId) => {
+    e.preventDefault();
+    const input = e.target.querySelector("input");
+    const text = input.value.trim();
+    if (!text || !currentUser) return;
+    try {
+      await addDoc(collection(db, "comments"), {
+        postId,
+        text,
+        uid: currentUser.uid,
+        name: currentUser.displayName || "User",
+        createdAt: serverTimestamp()
+      });
+      input.value = "";
+    } catch (err) {
+      alert(friendlyError(err));
+    }
+  };
+
+  window.delPost = async (id) => {
+    if (confirm("Ye post delete karein?")) await deleteDoc(doc(db, "posts", id));
+  };
+
+  window.delComment = async (id) => {
+    if (confirm("Ye comment delete karein?")) await deleteDoc(doc(db, "comments", id));
+  };
+
+  // ===== Errors =====
   function friendlyError(err) {
     const code = err.code || "";
     if (code.includes("email-already-in-use")) return "Ye email pehle se registered hai.";
@@ -287,6 +567,7 @@
       return "Email ya password galat hai.";
     if (code.includes("too-many-requests")) return "Bahut zyada koshish ho gayi. Thodi der baad try karein.";
     if (code.includes("unauthorized-domain")) return "Domain Firebase mein authorize nahi hai. Authorized domains check karein.";
+    if (code.includes("permission-denied")) return "Permission nahi hai. Email verify karein ya Firestore rules check karein.";
     return "Error: " + (err.message || "kuch masla hua");
   }
 </script>
