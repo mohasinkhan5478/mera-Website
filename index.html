@@ -1,110 +1,215 @@
+
 <!DOCTYPE html>
 <html lang="ur">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mera Website</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-    .card { background: #1e293b; padding: 30px; border-radius: 12px; width: 90%; max-width: 360px; text-align: center; }
-    input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; box-sizing: border-box; font-size: 15px; }
-    button { width: 100%; padding: 12px; margin: 6px 0; border: none; border-radius: 8px; background: #3b82f6; color: #fff; font-size: 16px; cursor: pointer; }
-    .link { background: none; color: #93c5fd; text-decoration: underline; }
-    #msg { margin-top: 12px; font-size: 14px; color: #fca5a5; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mera Website</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+
+  /* Signup screen */
+  #signupScreen {
+    position: fixed; inset: 0; z-index: 100;
+    background: linear-gradient(135deg, #1e1b4b, #0f172a);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #signupScreen.hidden { display: none; }
+  .signup-box {
+    background: #1e293b; border-radius: 18px; padding: 28px 22px;
+    width: 100%; max-width: 380px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .signup-box h2 { color: #fff; text-align: center; margin-bottom: 6px; }
+  .signup-box p.sub { color: #94a3b8; text-align: center; font-size: 0.9rem; margin-bottom: 20px; }
+  .signup-box input {
+    width: 100%; padding: 13px; margin-bottom: 12px;
+    border-radius: 10px; border: 1px solid #334155;
+    background: #0f172a; color: #fff; font-size: 1rem;
+  }
+  .signup-box input:focus { outline: none; border-color: #6366f1; }
+  .signup-box button {
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  .error { color: #f87171; font-size: 0.85rem; margin-bottom: 10px; min-height: 18px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  header h1 { font-size: 1.2rem; color: #fff; }
+  .menu-btn {
+    background: none; border: none; color: #fff;
+    font-size: 1.8rem; cursor: pointer;
+  }
+
+  /* Side menu */
+  .side-menu {
+    position: fixed; top: 0; left: -270px; width: 260px; height: 100%;
+    background: #1e293b; padding: 60px 20px 20px;
+    transition: left 0.3s ease; z-index: 20;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+  }
+  .side-menu.open { left: 0; }
+  .side-menu a, .side-menu button.logout {
+    display: block; width: 100%; text-align: left;
+    padding: 14px 10px; margin-bottom: 6px;
+    color: #e2e8f0; text-decoration: none; border-radius: 8px;
+    background: none; border: none; font-size: 1rem; cursor: pointer;
+  }
+  .side-menu a:hover { background: #334155; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: none; z-index: 15;
+  }
+  .overlay.show { display: block; }
+  .close-btn {
+    position: absolute; top: 14px; right: 18px;
+    background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer;
+  }
+
+  /* Content */
+  main { padding: 20px 16px 40px; max-width: 600px; margin: auto; }
+  .hero { text-align: center; padding: 30px 10px; }
+  .hero h2 { font-size: 1.6rem; margin-bottom: 8px; color: #fff; }
+  .hero p { color: #94a3b8; line-height: 1.6; }
+
+  .card {
+    background: #1e293b; border-radius: 16px;
+    padding: 22px; margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  .card h3 { color: #fff; margin-bottom: 10px; }
+  .card p { color: #94a3b8; line-height: 1.5; margin-bottom: 14px; }
+
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    padding: 14px; border-radius: 12px; color: #fff; font-weight: 600;
+    margin-top: 10px; transition: transform 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.whatsapp { background: #25d366; }
+  .btn.youtube { background: #ff0000; }
+
+  footer { text-align: center; color: #64748b; font-size: 0.85rem; padding: 20px; }
+</style>
 </head>
 <body>
-  <div class="card">
 
-    <!-- Login -->
-    <div id="loginView">
-      <h2>Login</h2>
-      <input id="loginEmail" type="email" placeholder="Email">
-      <input id="loginPass" type="password" placeholder="Password">
-      <button id="loginBtn">Login</button>
-      <button class="link" id="showSignup">Naya account banayein</button>
-    </div>
-
-    <!-- Signup -->
-    <div id="signupView" style="display:none">
-      <h2>Signup</h2>
-      <input id="signupEmail" type="email" placeholder="Email">
-      <input id="signupPass" type="password" placeholder="Password (kam az kam 6 characters)">
-      <button id="signupBtn">Signup</button>
-      <button class="link" id="showLogin">Pehle se account hai? Login karein</button>
-    </div>
-
-    <!-- Dashboard (login ke baad) -->
-    <div id="dashView" style="display:none">
-      <h2>Khush aamdeed!</h2>
-      <p id="userEmail"></p>
-      <button id="logoutBtn">Logout</button>
-    </div>
-
-    <div id="msg"></div>
+<!-- Signup screen (pehle yahan se signup hoga) -->
+<div id="signupScreen">
+  <div class="signup-box">
+    <h2>Khush Amdeed! 👋</h2>
+    <p class="sub">Website dekhne ke liye pehle signup karein</p>
+    <form id="signupForm" onsubmit="return signup(event)">
+      <input type="text" id="name" placeholder="Apna naam" required>
+      <input type="email" id="email" placeholder="Email address" required>
+      <input type="password" id="password" placeholder="Password (kam az kam 6 characters)" required minlength="6">
+      <div class="error" id="errorMsg"></div>
+      <button type="submit">Signup Karein</button>
+    </form>
   </div>
+</div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import {
-      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+<header>
+  <h1>Mera Website</h1>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDKa7APnpno-yGf29y1eG0wQkWYj5jUzGQ",
-      authDomain: "mera-wbeiste.firebaseapp.com",
-      projectId: "mera-wbeiste",
-      storageBucket: "mera-wbeiste.firebasestorage.app",
-      messagingSenderId: "1066578311340",
-      appId: "1:1066578311340:web:c1b0ba6976ee41f7bf4709"
-    };
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="toggleMenu()">×</button>
+  <a href="#home" onclick="toggleMenu()">🏠 Home</a>
+  <a href="#channel" onclick="toggleMenu()">📢 WhatsApp Channel</a>
+  <a href="#social" onclick="toggleMenu()">🌐 YouTube</a>
+  <a href="#contact" onclick="toggleMenu()">📩 Contact</a>
+  <button class="logout" onclick="logout()">🚪 Logout</button>
+</nav>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+<div id="siteContent" style="display:none;">
+  <main>
+    <section class="hero" id="home">
+      <h2>Khush Amdeed! 👋</h2>
+      <p>Hamari website par aap ka swagat hai. Neeche se hamare channel aur YouTube dekhein.</p>
+    </section>
 
-    const $ = id => document.getElementById(id);
-    const show = id => {
-      ["loginView", "signupView", "dashView"].forEach(v => $(v).style.display = "none");
-      $(id).style.display = "block";
-    };
+    <section class="card" id="channel">
+      <h3>📢 WhatsApp Channel</h3>
+      <p>Hamare WhatsApp channel ko follow karein taake latest updates sab se pehle milen.</p>
+      <a class="btn whatsapp" href="https://whatsapp.com/channel/0029Vb9YYHVGk1FqtNVyUx3M" target="_blank">Channel Join Karein</a>
+    </section>
 
-    // Login/signup ki screen badalna
-    $("showSignup").onclick = () => { $("msg").textContent = ""; show("signupView"); };
-    $("showLogin").onclick = () => { $("msg").textContent = ""; show("loginView"); };
+    <section class="card" id="social">
+      <h3>🌐 YouTube</h3>
+      <p>Hamara YouTube channel dekhein aur subscribe karein.</p>
+      <a class="btn youtube" href="https://youtube.com/@mohasinscheemewala" target="_blank">YouTube Channel Dekhein</a>
+    </section>
 
-    // Signup
-    $("signupBtn").onclick = async () => {
-      $("msg").textContent = "";
-      try {
-        await createUserWithEmailAndPassword(auth, $("signupEmail").value.trim(), $("signupPass").value);
-      } catch (e) {
-        $("msg").textContent = "Signup nahi hua: " + e.message;
-      }
-    };
+    <section class="card" id="contact">
+      <h3>📩 Contact</h3>
+      <p>Kisi bhi sawal ke liye hamein WhatsApp par message karein.</p>
+      <a class="btn whatsapp" href="https://whatsapp.com/channel/0029Vb9YYHVGk1FqtNVyUx3M" target="_blank">WhatsApp Par Message Karein</a>
+    </section>
+  </main>
 
-    // Login
-    $("loginBtn").onclick = async () => {
-      $("msg").textContent = "";
-      try {
-        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
-      } catch (e) {
-        $("msg").textContent = "Login nahi hua: " + e.message;
-      }
-    };
+  <footer>© 2026 Mera Website. Sab haqooq mehfooz hain.</footer>
+</div>
 
-    // Logout
-    $("logoutBtn").onclick = () => signOut(auth);
+<script>
+  // Check: kya user pehle se signup hai?
+  function checkLogin() {
+    const user = localStorage.getItem('mera_user');
+    if (user) {
+      document.getElementById('signupScreen').classList.add('hidden');
+      document.getElementById('siteContent').style.display = 'block';
+    } else {
+      document.getElementById('signupScreen').classList.remove('hidden');
+      document.getElementById('siteContent').style.display = 'none';
+    }
+  }
 
-    // User login hai ya nahi, us ke hisaab se screen dikhayein
-    onAuthStateChanged(auth, user => {
-      if (user) {
-        $("userEmail").textContent = user.email;
-        show("dashView");
-      } else {
-        show("loginView");
-      }
-    });
-  </script>
+  function signup(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const error = document.getElementById('errorMsg');
+
+    if (name.length < 2) { error.textContent = 'Naam kam az kam 2 characters ka ho.'; return false; }
+    if (password.length < 6) { error.textContent = 'Password kam az kam 6 characters ka ho.'; return false; }
+
+    // Password save nahi ho raha, sirf naam aur email save ho raha hai
+    localStorage.setItem('mera_user', JSON.stringify({ name, email }));
+    checkLogin();
+    return false;
+  }
+
+  function logout() {
+    localStorage.removeItem('mera_user');
+    toggleMenu();
+    checkLogin();
+  }
+
+  function toggleMenu() {
+    document.getElementById('sideMenu').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+  }
+
+  checkLogin();
+</script>
+
 </body>
 </html>
